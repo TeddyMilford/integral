@@ -8,14 +8,20 @@ A habit tracker on one page. Each habit gets a year of squares, one per day.
 
 The habits shown are examples.
 
-- **Minutes habits** (reading, practice, study): log how long you spent. More minutes make a stronger color.
+- **Minutes habits**: log how long you spent. Each tap adds to the day, or type the day's total. More minutes make a stronger color.
 - **Yes or no habits**: mark the day done. The color gets stronger as the streak grows, and is full from 7 days in a row. Days you didn't plan don't break a streak.
+- **Set days or times a week**: plan certain days, or aim for a number of days a week. With a weekly goal, the streak counts weeks.
+- **Averages**: each habit's average week over 4 weeks, 12 months and all time. Skipped days count as zero.
+- **Older years**: once your log goes back more than a year, you can pick any year to see it.
+- **Archive**: put a habit away and keep its log. Restore it any time.
+
+Changing a goal or the planned days only counts from that day on.
 
 ## Your data
 
 Everything you log stays in your browser. There is no account, nothing is sent anywhere, and it does not sync between devices or browsers.
 
-Clearing site data erases your log, so back it up now and then: open **Settings**, then **Download JSON** or **Copy data**. To restore, paste the contents into the box in Settings and choose **Merge into mine** or **Replace mine**.
+Clearing site data erases your log, so back it up now and then: open **Settings**, then **Download JSON** or **Copy data**. To restore, open **Settings** and choose the backup file, or paste copied data.
 
 **On a phone:** add the page to your home screen and it opens full screen and works offline. On an iPhone, the home screen app keeps its data separate from Safari, so add it first and then start logging there. Share links open in Safari; to use one in the app, paste it into Settings.
 
