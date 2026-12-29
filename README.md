@@ -13,8 +13,9 @@ Paper, Graph pad, Poster and Soft, in light and dark. The habits shown are examp
 <img src="screenshots/desktop-paper-light.png" width="780" alt="Paper look on a wide screen, showing the last 12 months">
 
 - **Yes or no**: tap the circle. Color gets stronger with the streak, full at 7 days.
-- **Minutes**: the circle shows the goal, then what you logged. Tap it and pick the goal, 15 under or 15 over. **Other** opens a number pad. More minutes, stronger color.
-- **Any day**: tap its square to change it.
+- **Minutes**: tap the circle to log the goal. Tap it again to change the amount: pick the goal, 15 under or 15 over, or type a number and tap the check. Closing the sheet any other way changes nothing. More minutes, stronger color.
+- **Any day**: tapping the grid opens today. Hold a square, or right-click it, to open that day.
+- **Edit a habit**: tap its name.
 - **Stars**: mark the days you finish something.
 - **Averages**: one curve per habit, the 4-week average against the goal. The total is beside it.
 - **Schedule**: set days, or a number of days a week.
@@ -32,7 +33,7 @@ There are four. Pick one in Settings, under **Look**. The choice is saved in you
 - **Poster**: heavy sans type, with each habit's total as the largest thing on the page. Days are dots.
 - **Soft**: rounded white cards. Totals are shown under Averages only.
 
-All four follow the device's light or dark setting. [mockups/styles.html](mockups/styles.html) is the mockup they were chosen from.
+All four have a light and a dark version. Settings has Auto, Light and Dark; Auto follows the device. [mockups/styles.html](mockups/styles.html) is the mockup they were chosen from.
 
 To change a look, edit its block at the end of `src/input.css` and rebuild the CSS.
 
