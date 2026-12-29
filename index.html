@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Blocks every request to another host, whatever ends up on the page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Habit Minutes</title>
+<meta name="description" content="Track habits by the minute or as a yes or no, one square a day. Your data stays in your browser.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Habit Minutes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!-- Built from src/input.css. Don't edit by hand: run node src/build.mjs -->
+<style id="css">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:TeX Gyre Pagella,Palatino,Palatino Linotype,Book Antiqua,Georgia,serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-3{left:.75rem;right:.75rem}.bottom-\[max\(1rem\2c env\(safe-area-inset-bottom\)\)\]{bottom:max(1rem,env(safe-area-inset-bottom))}.z-50{z-index:50}.m-auto{margin:auto}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-3{height:.75rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-\[44px\]{height:44px}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.min-h-\[24px\]{min-height:24px}.min-h-\[44px\]{min-height:44px}.w-0{width:0}.w-3{width:.75rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-\[64px\]{width:64px}.w-\[calc\(100\%-24px\)\]{width:calc(100% - 24px)}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[44px\]{min-width:44px}.min-w-\[56px\]{min-width:56px}.max-w-\[760px\]{max-width:760px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-1{row-gap:.25rem}.gap-y-2{row-gap:.5rem}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-bad{border-color:var(--bad)}.border-ink{border-color:var(--fg)}.border-soft{border-color:var(--soft)}.bg-ink{background-color:var(--fg)}.bg-paper{background-color:var(--paper)}.p-0{padding:0}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pb-6{padding-bottom:1.5rem}.pl-4{padding-left:1rem}.pr-1{padding-right:.25rem}.pt-1{padding-top:.25rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.tracking-tight{letter-spacing:-.025em}.text-bad{color:var(--bad)}.text-good{color:var(--good)}.text-ink{color:var(--fg)}.text-link{color:var(--link)}.text-paper{color:var(--paper)}.text-soft{color:var(--soft)}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}:root{color-scheme:light dark;--paper:#fff;--fg:#000;--soft:#404040;--wash:#f0f0f0;--link:#0000c8;--rule:#999;--good:#166534;--bad:#991b1b;--cell:#e8e8e8}@media(prefers-color-scheme:dark){:root{--paper:#121212;--fg:#ececec;--soft:#b4b4b4;--wash:#262626;--link:#a9bbff;--rule:#666;--good:#86efac;--bad:#fca5a5;--cell:#2b2b2b}}body{background:var(--paper);color:var(--fg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}button{touch-action:manipulation}button,dialog,input,textarea{border-radius:0}input[type=checkbox]{accent-color:var(--fg)}.booktabs{border-block:2px solid var(--fg)}.booktabs>*+*{border-top:1px solid var(--rule)}main{counter-reset:sec fig}main h2{counter-increment:sec}main h2:before{content:counter(sec);margin-right:1em}#grids{counter-reset:sub}#grids h3{counter-increment:sub}#grids h3:before{content:counter(sec) "." counter(sub);margin-right:.4em}#grids>*{counter-increment:fig}.legend{justify-content:center;font-size:12.5px}@media(min-width:640px){.legend{font-size:14px}}.legend:before{content:"Figure " counter(fig) ":"}.abstract{text-align:justify;-webkit-hyphens:auto;hyphens:auto}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--link);outline-offset:2px}dialog::backdrop{background:rgba(0,0,0,.5)}input[type=number]{-webkit-appearance:textfield;appearance:textfield;-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button{display:none}.hm{--ink:var(--c)}@media(prefers-color-scheme:dark){.hm{--ink:var(--cd)}}.hm-days,.hm-grid{--s:17px;display:grid;grid-template-rows:14px repeat(7,var(--s));gap:3px;padding:4px}.hm-grid{grid-auto-columns:var(--s);width:-moz-max-content;width:max-content}.hm-days{padding:4px 6px 4px 0;font-size:11px;line-height:var(--s)}.hm-grid b{grid-row:1;font-size:11px;font-weight:500;line-height:14px;white-space:nowrap;width:0}.sq{display:block;background:var(--cell);position:relative}.hm-grid [data-a]{cursor:pointer}.sq.rest{background:transparent;box-shadow:inset 0 0 0 1px var(--cell)}.sq.l1{background:color-mix(in oklab,var(--ink) 28%,var(--cell))}.sq.l2{background:color-mix(in oklab,var(--ink) 52%,var(--cell))}.sq.l3{background:color-mix(in oklab,var(--ink) 76%,var(--cell))}.sq.l4{background:var(--ink)}.sq.dot:after{content:"";position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px #000}.sq.sel{outline:2px solid var(--fg);outline-offset:1px}@media(min-width:768px){.hm-days,.hm-grid{--s:10px}.hm-days{font-size:10px}#grids .sq.dot:after{width:3px;height:3px}}.placeholder\:text-soft::-moz-placeholder{color:var(--soft)}.placeholder\:text-soft::placeholder{color:var(--soft)}.hover\:bg-wash:hover{background-color:var(--wash)}.hover\:underline:hover{text-decoration-line:underline}.hover\:opacity-85:hover{opacity:.85}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.peer:checked~.peer-checked\:border-x-paper{border-left-color:var(--paper);border-right-color:var(--paper)}.peer:checked~.peer-checked\:bg-ink{background-color:var(--fg)}.peer:checked~.peer-checked\:text-paper{color:var(--paper)}.peer:checked~.peer-checked\:ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.peer:checked~.peer-checked\:ring-ink{--tw-ring-color:var(--fg)}.peer:focus-visible~.peer-focus-visible\:ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.peer:focus-visible~.peer-focus-visible\:ring-link{--tw-ring-color:var(--link)}@media (min-width:640px){.sm\:mb-10{margin-bottom:2.5rem}.sm\:mt-6{margin-top:1.5rem}.sm\:block{display:block}.sm\:gap-1{gap:.25rem}.sm\:gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style>
+</head>
+<body>
+<header class="mx-auto flex max-w-[760px] justify-end gap-1 px-4 pt-1"><button type="button" data-a="settings" class="min-h-[44px] px-3 text-link hover:underline">Settings</button><button type="button" data-a="new" data-when="filled" class="min-h-[44px] px-3 text-link hover:underline">Add habit</button></header>
+<main class="mx-auto max-w-[760px] px-4 pb-6">
+  <section class="mb-5 text-center sm:mb-10 sm:mt-6"><h1 class="text-2xl sm:text-4xl">Habit Minutes</h1><p class="mt-1 sm:text-lg">Your time and your streaks, one square a day</p>
+  <div data-when="empty" class="mx-auto mt-6 max-w-xl"><p class="font-bold">Abstract</p><p class="abstract mt-1">For reading, practice or study, log the minutes you put in. For things you either did or didn’t do, mark the day done and build a streak. Each habit fills in its own year, one square a day.</p></div></section>
+  <section id="logger" class="mb-10"></section>
+  <h2 class="mb-4 text-2xl font-bold tracking-tight"><span data-when="filled">The last 12 months</span><span data-when="empty">What a year looks like</span></h2>
+  <div id="grids" class="grid min-w-0 gap-4"></div>
+  <p class="mt-6 text-center" aria-hidden="true">1</p>
+</main>
+<noscript><p class="p-4 text-center">Habit Minutes needs JavaScript to run.</p></noscript>
+<script>
+(() => {
+'use strict';
+const APP = 'habit-minutes', KEY = 'habit-minutes';
+const BOX = 'border border-ink bg-paper text-ink hover:bg-wash', ON = 'border border-ink bg-ink text-paper';
+const T = { card: '', title: 'text-ink', muted: 'text-soft', ghost: 'text-link hover:underline', primary: ON + ' hover:opacity-85', chip: BOX, chipOn: ON,
+  input: 'border border-soft bg-paper text-ink placeholder:text-soft', danger: 'border border-bad text-bad hover:bg-wash', strip: 'border-y border-ink',
+  dialog: 'bg-paper text-ink border border-ink', toast: 'bg-paper text-ink border border-ink', good: 'text-good', bad: 'text-bad',
+  pick: 'border border-ink bg-paper text-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-4 peer-focus-visible:ring-link',
+  swatch: 'peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:ring-4 peer-focus-visible:ring-link' };
+T.log = { title: T.title, muted: T.muted, chip: T.chip, chipOn: T.chipOn, input: T.input, primary: T.primary, rows: 'booktabs' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const PALETTE = { '#dc2626':'Red', '#ea580c':'Orange', '#d97706':'Amber', '#16a34a':'Green', '#0891b2':'Cyan', '#2563eb':'Blue', '#7c3aed':'Violet',
+  '#991b1b':'Dark red', '#c2410c':'Rust', '#854d0e':'Bronze', '#15803d':'Forest', '#155e75':'Deep teal', '#1e3a8a':'Navy', '#5b21b6':'Deep violet',
+  '#f43f5e':'Coral', '#fb923c':'Tangerine', '#eab308':'Gold', '#65a30d':'Lime', '#14b8a6':'Turquoise', '#38bdf8':'Sky', '#c026d3':'Magenta',
+  '#f87171':'Salmon', '#fdba74':'Peach', '#facc15':'Yellow', '#4ade80':'Mint', '#5eead4':'Aqua', '#93c5fd':'Pale blue', '#c4b5fd':'Lavender',
+  '#db2777':'Pink', '#9d174d':'Berry', '#be123c':'Crimson', '#4d7c0f':'Olive', '#0f766e':'Teal', '#4338ca':'Indigo', '#a21caf':'Plum',
+  '#7c2d12':'Brown', '#a16207':'Ochre', '#78716c':'Stone', '#57534e':'Taupe', '#475569':'Slate', '#334155':'Charcoal', '#000000':'Black' };
+const hexOf = x => { let m = typeof x === 'string' && x.trim().toLowerCase().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/); if (!m) return null; m = m[1]; return '#' + (m.length === 3 ? [...m].map(c => c + c).join('') : m); };
+const lum = rgb => rgb.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+/* Any hex is allowed, so nudge the ones that would vanish: pale ones on white, dark ones on black. */
+function visible(hex, dark) {
+  const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), bg = dark ? .006 : 1, need = dark ? 2.6 : 1.6;
+  for (let k = 0; k <= 1; k += .05) {
+    const c = rgb.map(v => Math.round(v + ((dark ? 255 : 0) - v) * k)), l = lum(c);
+    if ((Math.max(l, bg) + .05) / (Math.min(l, bg) + .05) >= need) return `rgb(${c})`;
+  }
+}
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const own = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k);
+const bare = () => Object.create(null);
+
+/* ---------- dates (local days, held at noon so DST can't shift them) ---------- */
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const at = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const add = (s, n) => { const d = at(s); d.setDate(d.getDate() + n); return iso(d); };
+const wd = s => at(s).getDay();
+const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5);
+const today = () => iso(new Date());
+const isDay = s => typeof s === 'string' && /^(19|20)\d\d-\d\d-\d\d$/.test(s) && iso(at(s)) === s;
+const nice = s => at(s).toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric', ...(s.slice(0,4) === today().slice(0,4) ? {} : { year:'numeric' }) });
+const mins = m => m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + m % 60 + 'm' : '');
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+/* ---------- data ---------- */
+const newId = () => 'h' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => pad(b.toString(16))).join('');
+const blank = () => ({ app: APP, v: 1, habits: [], log: bare(), done: bare() });
+const int = (x, lo, hi) => { const n = typeof x === 'number' || (typeof x === 'string' && x.trim()) ? Math.round(Number(x)) : NaN; return n >= lo && n <= hi ? n : null; };
+const text = (x, n) => typeof x === 'string' ? [...x.replace(/\s+/g, ' ').trim()].slice(0, n).join('') : '';
+
+/* Everything from storage, a link or a paste comes through here. Returns null if it isn't ours. */
+function clean(x) {
+  if (!x || typeof x !== 'object' || x.app !== APP || x.v !== 1 || !Array.isArray(x.habits)) return null;
+  const out = blank();
+  for (const h of x.habits.slice(0, 100)) {
+    if (!h || typeof h !== 'object') continue;
+    const name = text(h.name, 60);
+    if (!name) continue;
+    const id = typeof h.id === 'string' && /^[a-z0-9][\w-]{0,31}$/i.test(h.id) ? h.id : newId();
+    if (out.habits.some(o => o.id === id)) continue;
+    const days = Array.isArray(h.days) ? [0,1,2,3,4,5,6].filter(d => h.days.includes(d)) : [];
+    const goal = h.count && typeof h.count === 'object' ? int(h.count.goal, 1, 9999) : null;
+    const yes = h.type === 'yes';
+    out.habits.push({ id, name, type: yes ? 'yes' : 'time', full: yes ? 1 : int(h.full, 1, 1440) || 30, days: days.length ? days : [0,1,2,3,4,5,6],
+      color: hexOf(h.color) || '#2563eb', count: goal && !yes ? { unit: text(h.count.unit, 30) || 'things', goal } : null,
+      since: isDay(h.since) ? h.since : today() });
+    for (const [k, max] of [['log', yes ? 1 : 1440], ['done', 99]]) {
+      const src = own(x[k], id) ? x[k][id] : null, to = out[k][id] = bare();
+      if (src && typeof src === 'object') for (const d of Object.keys(src)) { const n = int(src[d], 1, max); if (n && isDay(d)) to[d] = n; }
+    }
+  }
+  return out;
+}
+
+function merge(mine, theirs) {
+  const out = clean(JSON.parse(JSON.stringify(mine)));
+  for (const h of theirs.habits) {
+    const same = out.habits.filter(o => o.type === h.type);
+    let m = same.find(o => o.id === h.id) || same.find(o => o.name.toLowerCase() === h.name.toLowerCase());
+    if (!m) { m = { ...h, id: out.habits.some(o => o.id === h.id) ? newId() : h.id }; out.habits.push(m); out.log[m.id] = bare(); out.done[m.id] = bare(); }
+    else if (h.since < m.since) m.since = h.since;
+    for (const k of ['log', 'done']) for (const d in theirs[k][h.id]) out[k][m.id][d] = Math.max(out[k][m.id][d] || 0, theirs[k][h.id][d]);
+  }
+  return out;
+}
+
+const starter = () => clean({ app: APP, v: 1, habits: [
+  { id: newId(), name: 'Math', full: 30, days: [0,1,2,3,4,5,6], color: '#2563eb' },
+  { id: newId(), name: 'Reading', full: 30, days: [1,2,3,4,5], color: '#15803d' },
+  { id: newId(), name: 'Writing', full: 30, days: [0,1,2,3,4,5,6], color: '#c2410c', count: { unit: 'pieces', goal: 52 } }] });
+
+const countDays = s => s.habits.reduce((n, h) => n + Object.keys(s.log[h.id]).length, 0);
+const outgoing = withLog => {
+  const o = JSON.parse(JSON.stringify(data));
+  if (!withLog) { o.log = {}; o.done = {}; o.habits.forEach(h => delete h.since); }
+  return o;
+};
+
+/* ---------- links: JSON -> zlib (has a checksum, so damage is caught) -> base64url ---------- */
+async function pipe(bytes, stream, cap) {
+  const r = new Blob([bytes]).stream().pipeThrough(stream).getReader(), parts = [];
+  let size = 0;
+  for (;;) { const { done, value } = await r.read(); if (done) break; size += value.length; if (size > cap) { r.cancel(); throw Error('too big'); } parts.push(value); }
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
+}
+async function pack(o) {
+  const z = await pipe(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream('deflate'), 2e7);
+  let s = ''; for (const b of z) s += String.fromCharCode(b);
+  return location.href.split('#')[0] + '#d=' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function unpack(s) {
+  const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+  return JSON.parse(new TextDecoder().decode(await pipe(Uint8Array.from(bin, c => c.charCodeAt(0)), new DecompressionStream('deflate'), 2e7)));
+}
+async function readPaste(t) {
+  t = t.trim();
+  if (!t) return { error: 'Paste copied data or a share link first.' };
+  try {
+    const m = t.match(/#d=([\w-]+)/), got = clean(m ? await unpack(m[1]) : JSON.parse(t));
+    if (got && got.habits.length) return { got };
+  } catch (e) { /* falls through to the message */ }
+  return { error: "Couldn't read that. It isn't Habit Minutes data, or part of it is missing. Your habits are unchanged." };
+}
+
+/* ---------- state ---------- */
+let data = blank(), before = null, day = today(), known = day, open = null, link = '', withLog = true;
+const scroll = {};
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { return say('This browser is blocking storage, so nothing you log here will be saved.'); }
+  if (raw === null) return;
+  let got = null;
+  try { got = clean(JSON.parse(raw)); } catch (e) {}
+  if (got) data = got;
+  else { try { localStorage.setItem(KEY + '-unreadable', raw); } catch (e) {} say("Your saved data couldn't be read. A copy was kept in this browser under “" + KEY + "-unreadable”."); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+  catch (e) { say("That change couldn't be saved. Browser storage is full or blocked."); return false; }
+}
+/* Every change goes through here. Pass a message to offer Undo. */
+function change(fn, msg) {
+  const prev = JSON.stringify(data);
+  fn();
+  hush();
+  if (save() && msg) { before = prev; say(msg, true); }
+  draw();
+}
+function say(msg, undo) {
+  $('#toast').innerHTML = `<div class="${T.toast} pointer-events-auto flex items-center gap-2 py-1 pl-4 pr-1 text-sm shadow-2xl"><span class="py-2">${esc(msg)}</span>
+    ${undo ? `<button data-a="undo" class="min-h-[44px] shrink-0 px-3 font-semibold underline underline-offset-4">Undo</button>` : ''}
+    <button data-a="hush" aria-label="Dismiss" class="min-h-[44px] min-w-[44px] shrink-0 text-lg">×</button></div>`;
+}
+function hush() { before = null; $('#toast').innerHTML = ''; }
+
+/* ---------- numbers ---------- */
+const level = (m, full) => !m ? 0 : m >= full ? 4 : m >= full * .66 ? 3 : m >= full * .33 ? 2 : 1;
+const choices = full => { const r = full < 20 ? 1 : 5; return [...new Set([.25, .5, 1, 1.5].map(f => f === 1 ? full : Math.min(1440, Math.max(1, Math.round(full * f / r) * r))))].sort((a, b) => a - b); };
+const weekOf = s => { const a = add(s, -wd(s)); return Array.from({ length: 7 }, (_, i) => add(a, i)); };
+const weekSum = h => weekOf(today()).reduce((n, d) => n + (data.log[h.id][d] || 0), 0);
+/* The run of days as it stood after each day. A missed planned day ends it; an unplanned day off doesn't.
+   Today isn't missed until it's over. */
+function runs(h, log) {
+  const t = today(), at = bare(); let n = 0, best = 0, d = Object.keys(log).sort()[0];
+  for (; d && d <= t; d = add(d, 1)) { if (log[d]) n++; else if (h.days.includes(wd(d)) && d !== t) n = 0; at[d] = n; best = Math.max(best, n); }
+  return { at, best, now: n };
+}
+const heat = n => n >= 7 ? 4 : n >= 4 ? 3 : n >= 2 ? 2 : 1;
+/* Pace counts from the day the habit started, so a December start isn't "51 behind". */
+function pace(h) {
+  const t = today(), y = t.slice(0, 4), n = Object.entries(data.done[h.id]).reduce((a, [d, c]) => a + (d.slice(0, 4) === y ? c : 0), 0);
+  const first = [h.since, ...Object.keys(data.log[h.id]), ...Object.keys(data.done[h.id])].sort()[0];
+  const from = first > y + '-01-01' ? first : y + '-01-01', diff = n - Math.round(h.count.goal * Math.max(0, gap(from, t)) / 365);
+  return { n, note: n >= h.count.goal ? 'goal reached' : diff > 0 ? diff + ' ahead of pace' : diff < 0 ? -diff + ' behind pace' : 'on pace' };
+}
+const daysText = d => d.length === 7 ? 'every day' : d.join() === '1,2,3,4,5' ? 'weekdays' : d.join() === '0,6' ? 'weekends' : d.map(i => DAYS[i].slice(0, 3)).join(', ');
+
+/* ---------- pieces of page ---------- */
+const btn = (k, a, label, extra = '', cls = '') => `<button type="button" data-a="${a}" data-k="${a}${extra.replace(/[^\w-]/g, '')}" ${extra} class="${k} min-h-[44px] ${cls}">${label}</button>`;
+const ramp = h => `--c:${visible(h.color)};--cd:${visible(h.color, true)}`;
+const dotOf = h => `<span class="hm inline-block h-3 w-3 shrink-0 rounded-full" style="${ramp(h)};background:var(--ink)"></span>`;
+
+function logRow(h, d, k, where) {
+  const m = data.log[h.id][d] || 0, yes = h.type === 'yes', opts = yes ? [] : choices(h.full), n = data.done[h.id][d] || 0, ref = `data-h="${h.id}" data-d="${d}" data-w="${where}"`;
+  let state = m ? mins(m) + ' of ' + h.full : h.days.includes(wd(d)) ? h.full + ' min planned' : 'not planned';
+  if (yes) {
+    const at = runs(h, data.log[h.id]).at, r = at[d] || 0, was = at[add(d, -1)] || 0;
+    state = m ? (r >= 7 ? `Hot streak: ${r} days` : r > 1 ? r + ' days in a row' : 'First day of a streak') : was ? `${plural(was, 'day')} so far` : h.days.includes(wd(d)) ? 'not done yet' : 'not planned';
+  }
+  return `<div class="py-3">
+    <div class="mb-2 flex items-baseline justify-between gap-3">
+      <span class="flex min-w-0 items-center gap-2 font-semibold ${k.title}">${dotOf(h)}<span class="truncate">${esc(h.name)}</span></span>
+      <span class="shrink-0 text-sm tabular-nums ${k.muted}">${state}</span></div>
+    ${yes ? `<button type="button" data-a="min" data-m="1" data-k="min${where}${h.id}" ${ref} aria-pressed="${!!m}" aria-label="${esc(h.name)} done" class="min-h-[44px] w-full text-sm font-semibold ${m ? k.chipOn : k.chip}">${m ? '✓ Done' : 'Mark done'}</button>` : `<div class="flex gap-2">
+      ${opts.map(o => `<button type="button" data-a="min" data-m="${o}" data-k="min${where}${h.id}${o}" ${ref} aria-pressed="${m === o}" aria-label="${o} minutes of ${esc(h.name)}" class="min-h-[44px] min-w-0 flex-1 text-sm font-semibold tabular-nums ${m === o ? k.chipOn : k.chip}">${o}</button>`).join('')}
+      <input type="number" inputmode="numeric" min="0" max="1440" data-c="typed" data-k="typed${where}${h.id}" ${ref} value="${m && !opts.includes(m) ? m : ''}" placeholder="min" aria-label="Other number of minutes of ${esc(h.name)}" class="min-h-[44px] w-0 min-w-[56px] flex-1 px-1 text-center text-base ${k.input}"></div>`}
+    ${h.count ? `<div class="mt-2 flex flex-wrap items-center gap-x-3">
+      <button type="button" data-a="fin" data-k="fin${where}${h.id}" ${ref} class="min-h-[44px] px-3 text-sm font-semibold ${k.chip}">+ Finished one</button>
+      ${n ? `<span class="text-sm ${k.muted}">${n} finished ${d === today() ? 'today' : 'this day'}</span><button type="button" data-a="unfin" data-k="unfin${where}${h.id}" ${ref} class="min-h-[44px] px-1 text-sm underline underline-offset-4 ${k.muted}">Remove one</button>` : ''}</div>` : ''}
+  </div>`;
+}
+
+const dayBar = (k, d, where) => `<div class="flex items-center gap-1">
+  <button type="button" data-a="step" data-n="-1" data-w="${where}" data-k="back${where}" aria-label="Previous day" class="min-h-[44px] min-w-[44px] text-xl ${k.chip}">‹</button>
+  <input type="date" data-c="pick" data-w="${where}" data-k="pick${where}" value="${d}" max="${today()}" aria-label="Day to log" class="min-h-[44px] min-w-0 px-2 text-base ${k.input}">
+  <button type="button" data-a="step" data-n="1" data-w="${where}" data-k="next${where}" aria-label="Next day" ${d >= today() ? 'disabled' : ''} class="min-h-[44px] min-w-[44px] text-xl disabled:opacity-40 ${k.chip}">›</button></div>`;
+
+const logger = () => `<div class="flex flex-wrap items-center justify-between gap-3">
+    <div><h2 class="text-lg font-bold ${T.log.title}">${day === today() ? 'Today' : 'Past day'}</h2>
+    ${day === today() ? `<p class="hidden text-sm sm:block ${T.log.muted}">Tap what you did</p>` : `<button type="button" data-a="now" data-k="now" class="min-h-[44px] text-sm underline underline-offset-4 ${T.log.muted}">Back to today</button>`}</div>
+    ${dayBar(T.log, day, 'top')}</div>
+  <div class="mt-2 ${T.log.rows}">${data.habits.map(h => logRow(h, day, T.log, 'top')).join('')}</div>`;
+
+function yearGrid(h, log, done, live) {
+  const t = today(), start = add(t, -wd(t) - 52 * 7);
+  const yes = h.type === 'yes', at_ = yes ? runs(h, log).at : null;
+  let cells = '', last = -9;
+  for (let w = 0; w < 53; w++) {
+    const sun = add(start, w * 7), dn = Number(sun.slice(8));
+    if ((dn <= 7 || w === 0) && !(w === 0 && dn > 14)) { if (w - last > 2) { cells += `<b style="grid-column:${w + 1}" class="${T.muted}">${at(sun).toLocaleDateString(undefined, { month: 'short' })}</b>`; last = w; } }
+    for (let i = 0; i < 7; i++) {
+      const d = add(sun, i); if (d > t) break;
+      const m = log[d] || 0;
+      cells += `<span style="grid-column:${w + 1};grid-row:${i + 2}" class="sq l${yes ? (m ? heat(at_[d]) : 0) : level(m, h.full)}${m || h.days.includes(i) ? '' : ' rest'}${done[d] ? ' dot' : ''}${live && open && open.h === h.id && open.d === d ? ' sel' : ''}"${live ? ` data-a="cell" data-h="${h.id}" data-d="${d}" title="${esc(nice(d))}: ${m ? (yes ? 'done, ' + plural(at_[d], 'day') + ' in a row' : m + ' min') : yes ? 'not done' : 'nothing logged'}${done[d] ? ', ' + done[d] + ' finished' : ''}"` : ''}></span>`;
+    }
+  }
+  return `<div class="hm flex" style="${ramp(h)}"><div class="hm-days ${T.muted}" aria-hidden="true"><span></span><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+    <div data-scroll="${live ? h.id : 'example'}" class="min-w-0 overflow-x-auto pb-2"><div class="hm-grid" ${live ? `tabindex="0" role="group" data-grid="${h.id}" data-k="grid${h.id}" aria-label="${esc(h.name)}, last 12 months. Use arrow keys to move between days and edit them below."` : 'aria-hidden="true"'}>${cells}</div></div></div>`;
+}
+const legend = h => `<div class="hm legend mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs ${T.muted}" style="${ramp(h)}"><span class="flex items-center gap-1">${h.type === 'yes' ? 'Missed' : 'Less'} ${[0,1,2,3,4].map(l => `<span class="sq l${l} h-3 w-3"></span>`).join('')} ${h.type === 'yes' ? '7 or more days in a row' : h.full + ' min or more'}</span>
+  ${h.count ? '<span class="flex items-center gap-1"><span class="sq l2 dot h-3 w-3"></span> finished one</span>' : ''}</div>`;
+
+function habitCard(h, i) {
+  const p = h.count && pace(h), yes = h.type === 'yes', s = runs(h, data.log[h.id]), total = Object.values(data.log[h.id]).reduce((a, b) => a + b, 0);
+  const stat = (a, b) => `<div><dt class="text-xs ${T.muted}">${b}</dt><dd class="font-semibold tabular-nums ${T.title}">${a}</dd></div>`;
+  const isOpen = open && open.h === h.id;
+  return `<article class="${T.card} min-w-0 py-4">
+    <div class="flex items-start justify-between gap-2">
+      <div class="min-w-0"><h3 class="flex items-center gap-2 text-lg font-bold ${T.title}">${dotOf(h)}<span class="min-w-0 break-words">${esc(h.name)}</span></h3><p class="text-sm ${T.muted}">${yes ? 'Yes or no' : h.full + ' min'}, ${daysText(h.days)}</p></div>
+      <div class="flex shrink-0">
+        ${data.habits.length > 1 ? `<button type="button" data-a="move" data-n="-1" data-h="${h.id}" data-k="up${h.id}" ${i ? '' : 'disabled'} aria-label="Move ${esc(h.name)} up" class="min-h-[44px] min-w-[44px] disabled:opacity-30 ${T.ghost}">↑</button>
+        <button type="button" data-a="move" data-n="1" data-h="${h.id}" data-k="down${h.id}" ${i < data.habits.length - 1 ? '' : 'disabled'} aria-label="Move ${esc(h.name)} down" class="min-h-[44px] min-w-[44px] disabled:opacity-30 ${T.ghost}">↓</button>` : ''}
+        <button type="button" data-a="edit" data-h="${h.id}" data-k="edit${h.id}" aria-label="Edit ${esc(h.name)}" class="min-h-[44px] px-3 text-sm font-semibold ${T.ghost}">Edit</button></div></div>
+    <dl class="my-4 flex flex-wrap gap-x-6 gap-y-2 sm:gap-x-8">${stat(plural(s.now, 'day'), s.now >= 7 ? 'Hot streak' : 'Streak')}${stat(plural(s.best, 'day'), 'Best')}${stat((yes ? weekSum(h) : mins(weekSum(h))) + ` <span class="font-normal ${T.muted}">of ${yes ? plural(h.days.length, 'day') : mins(h.full * h.days.length)}</span>`, 'This week')}${stat(yes ? plural(total, 'day') : mins(total), 'All time')}${p ? stat(`${p.n} of ${h.count.goal} <span class="font-normal ${T.muted}">${p.note}</span>`, esc(h.count.unit) + ' this year') : ''}</dl>
+    ${yearGrid(h, data.log[h.id], data.done[h.id], true)}${legend(h)}
+    ${isOpen ? `<div class="mt-4 p-3 sm:p-4 ${T.strip}"><div class="flex flex-wrap items-center justify-between gap-2"><p aria-live="polite" class="font-semibold ${T.title}">${nice(open.d)}</p><div class="flex items-center gap-1">${dayBar(T, open.d, 'grid')}<button type="button" data-a="shut" data-k="shut" aria-label="Close day" class="min-h-[44px] min-w-[44px] text-lg ${T.ghost}">×</button></div></div>${logRow(h, open.d, T, 'grid')}</div>` : ''}
+  </article>`;
+}
+
+const startCard = () => `<h2 class="text-xl font-bold ${T.log.title}">What do you want to keep up?</h2>
+  <p class="mt-1 ${T.log.muted}">Track it in minutes, or as a plain yes or no.</p>
+  <div class="mt-5 grid max-w-md gap-3">${btn(T.log.primary + ' px-5 font-semibold', 'new', 'Add your first habit')}
+  ${btn(T.log.chip + ' px-5 py-2 font-semibold', 'starter', 'Start with Math, Reading and Writing')}</div>
+  <p class="mt-5 text-sm ${T.log.muted}">Your data stays in this browser. No account.</p>`;
+
+/* Two made-up habits for the first visit, built by a fixed formula so they never change shape. */
+function example() {
+  let r = 11; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647, t = today(), all = [0,1,2,3,4,5,6];
+  const w = { type: 'time', full: 30, days: all, color: '#c2410c', count: true }, v = { type: 'yes', full: 1, days: all, color: '#2563eb' }, wl = bare(), wd_ = bare(), vl = bare();
+  for (let i = 300; i > 0; i--) {
+    const d = add(t, -i);
+    if (rnd() < .74) { wl[d] = [10, 15, 20, 30, 30, 30, 40, 45][Math.floor(rnd() * 8)]; if (i % 26 === 0) wd_[d] = 1; }
+    if (rnd() < .9) vl[d] = 1;
+  }
+  const one = (n, p, h, l, f) => `<div class="min-w-0 py-4"><h3 class="text-lg font-bold ${T.title}">${n}</h3><p class="mb-4 text-sm ${T.muted}">${p}</p>${yearGrid(h, l, f, false)}${legend(h)}</div>`;
+  return one('In minutes: writing', 'One square is one day. More minutes make it stronger, and a dot marks a finished piece.', w, wl, wd_)
+    + one('Yes or no: vitamins', 'The square gets stronger each day you keep the streak going. Miss a day and it starts over.', v, vl, {});
+}
+
+/* ---------- drawing: keep focus and grid scroll across redraws ---------- */
+/* Grids sit at the current week until someone scrolls one, including after a resize or late styles. */
+const settle = e => { e.scrollLeft = scroll[e.dataset.scroll] ?? 1e6; };
+const sizes = new ResizeObserver(list => list.forEach(x => settle(x.target)));
+addEventListener('scroll', e => { const s = e.target.dataset && e.target.dataset.scroll; if (!s) return; if (e.target.scrollLeft + e.target.clientWidth >= e.target.scrollWidth - 4) delete scroll[s]; else scroll[s] = e.target.scrollLeft; }, true);
+function draw() {
+  const k = document.activeElement && document.activeElement.dataset.k, some = data.habits.length > 0;
+  if (open && !data.habits.some(h => h.id === open.h)) open = null;
+  document.querySelectorAll('[data-when]').forEach(e => e.hidden = (e.dataset.when === 'filled') !== some);
+  document.body.dataset.view = some ? 'filled' : 'first';
+  $('#logger').innerHTML = some ? logger() : startCard();
+  $('#grids').innerHTML = some ? data.habits.map(habitCard).join('') : example();
+  sizes.disconnect();
+  document.querySelectorAll('[data-scroll]').forEach(e => { settle(e); sizes.observe(e); });
+  if (k) { const e = [...document.querySelectorAll('[data-k]')].find(e => e.dataset.k === k); if (e && e !== document.activeElement) e.focus({ preventScroll: true }); }
+}
+/* Committing a typed number happens on blur, mid-click. Redraw only once that click has landed. */
+let down = false, late = false;
+addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; if (late) { late = false; setTimeout(draw, 60); } }, true);
+const drawSoon = () => setTimeout(() => { if (down) late = true; else draw(); }, 60);
+
+/* ---------- dialogs ---------- */
+const dlg = () => $('#dlg');
+const field = (l, inner, hint = '') => `<label class="block"><span class="mb-1 block text-sm font-semibold ${T.title}">${l}</span>${inner}${hint ? `<span class="mt-1 block text-xs ${T.muted}">${hint}</span>` : ''}</label>`;
+const box = `min-h-[44px] w-full px-3 text-base ${T.input}`;
+function show(title, body) {
+  dlg().innerHTML = `<div class="p-3 sm:p-6"><div class="mb-4 flex items-center justify-between gap-3"><h2 id="dlgt" class="text-xl font-bold ${T.title}">${title}</h2>${btn(T.ghost + ' min-w-[44px] text-xl', 'close', '×', 'aria-label="Close"')}</div>${body}</div>`;
+  if (!dlg().open) dlg().showModal();
+  dlg().scrollTop = 0;
+}
+const note = (m, bad) => { const e = $('#note'); if (e) { e.textContent = m; e.className = 'min-h-[24px] text-sm font-medium ' + (bad ? T.bad : T.good); } };
+
+const HINT = { time: 'For reading, practice, study: you log how long.', yes: 'For things you either did or didn’t do. Each day in a row makes the color stronger.' };
+function editor(id) {
+  const h = data.habits.find(x => x.id === id) || { name: '', type: 'time', full: 30, days: [0,1,2,3,4,5,6], color: ['#2563eb', '#15803d', '#c2410c', ...Object.keys(PALETTE)].find(c => !data.habits.some(x => x.color === c)) || '#2563eb', count: null }, yes = h.type === 'yes';
+  const kind = (v, l) => `<label class="relative"><input type="radio" name="type" value="${v}" data-c="kind" ${h.type === v ? 'checked' : ''} class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"><span class="flex min-h-[44px] items-center justify-center text-sm font-semibold ${T.pick}">${l}</span></label>`;
+  show(id ? 'Edit habit' : 'Add a habit', `<form data-s="habit" data-h="${id || ''}" novalidate class="grid gap-5">
+    ${field('Name', `<input name="name" maxlength="60" autocomplete="off" value="${esc(h.name)}" placeholder="Piano practice" class="${box}">`)}
+    ${id ? `<input type="hidden" name="type" value="${h.type}">` : `<fieldset><legend class="mb-1 text-sm font-semibold ${T.title}">How to track it</legend><div class="grid grid-cols-2 gap-2">${kind('time', 'Minutes')}${kind('yes', 'Yes or no')}</div>
+    <p id="kindhint" class="mt-1 text-xs ${T.muted}">${HINT.time}</p></fieldset>`}
+    <div data-time ${yes ? 'hidden' : ''}>${field('Minutes for a full day', `<input name="full" type="number" inputmode="numeric" min="1" max="1440" value="${h.full}" class="${box}">`, 'This many minutes gives a square its full color.')}</div>
+    <fieldset><legend class="mb-1 text-sm font-semibold ${T.title}">Planned days</legend><div class="grid grid-cols-7 gap-0 sm:gap-1">${DAYS.map((d, i) => `<label class="relative"><input type="checkbox" name="days" value="${i}" ${h.days.includes(i) ? 'checked' : ''} aria-label="${d}" class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"><span class="flex min-h-[44px] items-center justify-center text-sm font-semibold peer-checked:border-x-paper ${T.pick}">${d.slice(0, 2)}</span></label>`).join('')}</div></fieldset>
+    <fieldset><legend class="mb-1 text-sm font-semibold ${T.title}">Color</legend><div class="grid grid-cols-7">${Object.keys(PALETTE).map(c => `<label class="relative" title="${PALETTE[c]}"><input type="radio" name="swatch" value="${c}" data-color ${h.color === c ? 'checked' : ''} aria-label="${PALETTE[c]}" class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"><span class="flex min-h-[44px] items-center justify-center ${T.swatch}"><span class="hm h-7 w-7" style="${ramp({ color: c })};background:var(--ink)"></span></span></label>`).join('')}</div>
+      <div class="mt-3 flex items-end gap-3"><label class="block"><span class="mb-1 block text-sm font-semibold">Any color</span><input type="color" name="wheel" data-color value="${h.color}" class="h-[44px] w-[64px] cursor-pointer border border-ink bg-paper p-1"></label>
+      <label class="block min-w-0 flex-1"><span class="mb-1 block text-sm font-semibold">Hex code</span><input name="hex" data-color maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false" value="${h.color}" class="${box}"></label>
+      <span id="ramp" class="hm flex h-[44px] items-center gap-1" aria-hidden="true" style="${ramp(h)}">${[1,2,3,4].map(l => `<span class="sq l${l} h-5 w-5"></span>`).join('')}</span></div>
+      <p class="mt-1 text-xs ${T.muted}">Very pale or very dark colors are adjusted slightly so the squares stay visible.</p></fieldset>
+    <div data-time ${yes ? 'hidden' : ''}><label class="flex min-h-[44px] cursor-pointer items-center gap-3 ${T.title}"><input type="checkbox" name="counts" data-c="counts" ${h.count ? 'checked' : ''} class="h-5 w-5"><span class="text-sm font-semibold">Also count finished things</span></label>
+    <div id="countbox" class="mt-2 grid grid-cols-2 gap-3" ${h.count ? '' : 'hidden'}>${field('What you finish', `<input name="unit" maxlength="30" value="${esc(h.count ? h.count.unit : '')}" placeholder="pieces" class="${box}">`)}${field('Goal for a year', `<input name="goal" type="number" inputmode="numeric" min="1" max="9999" value="${h.count ? h.count.goal : 12}" class="${box}">`)}</div></div>
+    <p id="note" role="alert" class="min-h-[24px]"></p>
+    <div class="flex flex-wrap gap-3"><button class="min-h-[44px] flex-1 px-5 font-semibold ${T.primary}">Save</button>${id ? btn(T.danger + ' px-5 font-semibold', 'del', 'Delete', `data-h="${id}"`) : ''}</div></form>`);
+}
+function submitHabit(f) {
+  const v = new FormData(f), name = text(v.get('name'), 60), type = v.get('type') === 'yes' ? 'yes' : 'time', yes = type === 'yes', color = hexOf(v.get('hex')), full = yes ? 1 : int(v.get('full'), 1, 1440), days = v.getAll('days').map(Number), goal = int(v.get('goal'), 1, 9999), counts = !yes && v.has('counts');
+  const bad = !name ? ['name', 'Give the habit a name.'] : !full ? ['full', 'Minutes must be between 1 and 1440.'] : !days.length ? ['days', 'Pick at least one planned day.'] : !color ? ['hex', 'A hex code looks like #2563eb.'] : counts && !goal ? ['goal', 'The yearly goal must be between 1 and 9999.'] : null;
+  if (bad) { note(bad[1], true); f.querySelector(`[name=${bad[0]}]`).focus(); return; }
+  const next = { name, type, full, days, color, count: counts ? { unit: text(v.get('unit'), 30) || 'things', goal } : null };
+  dlg().close();
+  change(() => {
+    const h = data.habits.find(x => x.id === f.dataset.h);
+    if (h) Object.assign(h, next);
+    else { const id = newId(); data.habits.push({ id, ...next, since: today() }); data.log[id] = bare(); data.done[id] = bare(); }
+  });
+}
+
+function settings() {
+  const b = (a, l) => btn(T.chip + ' px-3 text-sm font-semibold', a, l);
+  show('Settings', `<h3 class="font-bold ${T.title}">Back up or share</h3>
+    <label class="flex min-h-[44px] cursor-pointer items-center gap-3 ${T.title}"><input type="checkbox" data-c="withlog" ${withLog ? 'checked' : ''} class="h-5 w-5"><span class="text-sm font-semibold">Include my logged minutes and days</span></label>
+    <p id="goes" class="mb-3 text-sm ${T.muted}"></p>
+    <div class="grid grid-cols-2 gap-2">${b('copy', 'Copy data')}${b('copylink', 'Copy link')}${b('share', 'Share')}${b('json', 'Download JSON')}${b('csv', 'Download CSV')}</div>
+    <h3 class="mt-6 font-bold ${T.title}">Bring data in</h3>
+    <label class="mb-2 block text-sm ${T.muted}" for="paste">Paste copied data or a share link. Merging keeps the larger number when both have the same day.</label>
+    <textarea id="paste" rows="4" spellcheck="false" class="w-full p-3 text-base ${T.input}"></textarea>
+    <div class="mt-2 grid grid-cols-2 gap-2">${b('pmerge', 'Merge into mine')}${b('preplace', 'Replace mine')}</div>
+    <p id="note" role="status" class="mt-3 min-h-[24px]"></p>
+    <p class="mt-2 text-sm ${T.muted}">Your data lives only in this browser and doesn't sync. Clearing site data erases it, so download a copy now and then.</p>`);
+  prep();
+}
+/* The link is made ahead of the tap: Safari only allows copy and share directly inside one. */
+async function prep() {
+  link = '';
+  $('#goes').textContent = withLog ? `Sends ${plural(data.habits.length, 'habit')} and ${plural(countDays(data), 'logged day')}.` : `Sends the setup of ${plural(data.habits.length, 'habit')}, with no log.`;
+  try { const l = await pack(outgoing(withLog)); link = l; } catch (e) { /* old browser: Copy data still works */ }
+}
+async function copy(t, ok) {
+  try { await navigator.clipboard.writeText(t); note(ok); }
+  catch (e) {
+    const p = $('#paste'), was = p.value; p.value = t; p.select();
+    const did = document.execCommand('copy');
+    if (did) { p.value = was; note(ok); } else note('Copying is blocked here. The text is in the box below, selected, so you can copy it yourself.', true);
+  }
+}
+const long = () => link.length > 8000 ? ' It is long, and some apps cut long links short. Copy data is safer.' : '';
+function download(name, type, body) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000); note('Downloaded ' + name + '.');
+}
+function csv() {
+  /* a leading ' stops spreadsheets running a name like =1+1 as a formula */
+  const q = s => { s = String(s); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return /[",\n']/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const rows = withLog ? [['date', 'habit', 'minutes', 'done', 'finished']] : [['habit', 'type', 'full_day_minutes', 'planned_days', 'color', 'counts', 'yearly_goal']];
+  for (const h of data.habits) {
+    if (withLog) for (const d of [...new Set([...Object.keys(data.log[h.id]), ...Object.keys(data.done[h.id])])].sort()) rows.push([d, h.name, h.type === 'yes' ? '' : data.log[h.id][d] || 0, data.log[h.id][d] ? 'yes' : 'no', data.done[h.id][d] || 0]);
+    else rows.push([h.name, h.type === 'yes' ? 'yes or no' : 'minutes', h.type === 'yes' ? '' : h.full, h.days.map(d => DAYS[d].slice(0, 3)).join(' '), h.color, h.count ? h.count.unit : '', h.count ? h.count.goal : '']);
+  }
+  return rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
+}
+const about = s => plural(s.habits.length, 'habit') + (countDays(s) ? ' and ' + plural(countDays(s), 'logged day') : ' with nothing logged');
+function bringIn(got, how) {
+  if (dlg().open) dlg().close();
+  change(() => { data = how === 'merge' ? merge(data, got) : clean(JSON.parse(JSON.stringify(got))); }, (how === 'merge' ? 'Added ' : 'Replaced yours with ') + about(got) + '.');
+}
+async function paste(how) {
+  const { got, error } = await readPaste($('#paste').value);
+  if (error) note(error, true); else bringIn(got, how);
+}
+let offered = null;
+async function fromHash() {
+  if (!location.hash.startsWith('#d=')) return;
+  const { got, error } = await readPaste(location.hash);
+  history.replaceState(null, '', location.pathname + location.search);
+  if (error) return say('That link is damaged or incomplete, so nothing was imported. Your habits are unchanged.');
+  offered = got;
+  const losing = countDays(data);
+  show('This link has habits in it', `<p class="${T.muted}">It holds ${about(got)}:</p>
+    <ul class="my-3 grid gap-1 ${T.title}">${got.habits.map(h => `<li class="flex items-center gap-2 font-semibold">${dotOf(h)}<span class="min-w-0 break-words">${esc(h.name)}</span></li>`).join('')}</ul>
+    ${data.habits.length ? `<p class="mb-4 text-sm ${T.muted}">You have ${about(data)}. Adding keeps them${losing ? ', and keeps the larger number when both have the same day' : ''}. Replacing removes them.</p>` : ''}
+    <div class="grid gap-2">${btn(T.primary + ' px-5 font-semibold', 'offeradd', 'Add to mine')}${btn(T.chip + ' px-5 font-semibold', 'offerswap', 'Replace mine')}${btn(T.ghost + ' px-5 font-semibold', 'close', 'Ignore')}</div>`);
+}
+
+/* ---------- actions ---------- */
+const setMin = (h, d, m) => { if (d <= today() && own(data.log, h)) change(() => { if (m) data.log[h][d] = m; else delete data.log[h][d]; }); };
+const goto = (w, d) => { if (!isDay(d) || d > today()) d = today(); if (w === 'top') day = d; else if (open) open.d = d; draw(); };
+const A = {
+  min: e => { const { h, d, m } = e.dataset; setMin(h, d, data.log[h][d] === +m ? 0 : +m); },
+  fin: e => { const { h, d } = e.dataset; if (d <= today()) change(() => { data.done[h][d] = Math.min(99, (data.done[h][d] || 0) + 1); }, 'Marked one finished on ' + nice(d) + '.'); },
+  unfin: e => { const { h, d } = e.dataset; change(() => { if (data.done[h][d] > 1) data.done[h][d]--; else delete data.done[h][d]; }, 'Removed one finished.'); },
+  step: e => goto(e.dataset.w, add(e.dataset.w === 'top' ? day : open.d, +e.dataset.n)),
+  now: () => { day = today(); draw(); },
+  cell: e => { const { h, d } = e.dataset; open = open && open.h === h && open.d === d ? null : { h, d }; draw(); },
+  shut: () => { open = null; draw(); },
+  move: e => change(() => { const i = data.habits.findIndex(h => h.id === e.dataset.h), j = i + +e.dataset.n; if (data.habits[j]) [data.habits[i], data.habits[j]] = [data.habits[j], data.habits[i]]; }),
+  new: () => editor(), edit: e => editor(e.dataset.h), settings, close: () => dlg().close(),
+  del: e => { const id = e.dataset.h, h = data.habits.find(x => x.id === id); dlg().close(); change(() => { data.habits = data.habits.filter(x => x.id !== id); delete data.log[id]; delete data.done[id]; }, 'Deleted ' + h.name + ' and its log.'); },
+  starter: () => change(() => { data = merge(data, starter()); }, 'Added Math, Reading and Writing.'),
+  undo: () => { if (!before) return; data = clean(JSON.parse(before)); hush(); save(); draw(); },
+  hush, pmerge: () => paste('merge'), preplace: () => paste('replace'),
+  offeradd: () => bringIn(offered, 'merge'), offerswap: () => bringIn(offered, 'replace'),
+  copy: () => copy(JSON.stringify(outgoing(withLog)), 'Data copied. Paste it somewhere safe.'),
+  copylink: () => link ? copy(link, 'Link copied.' + long()) : note("This browser can't make links. Use Copy data.", true),
+  share: () => { if (!link) return note("This browser can't make links. Use Copy data.", true); if (!navigator.share) return copy(link, "This browser has no share menu, so the link was copied." + long()); navigator.share({ title: 'Habit Minutes', url: link }).then(() => note('Shared.'), e => { if (e.name !== 'AbortError') note("Sharing didn't work. Try Copy link.", true); }); },
+  json: () => download(`habit-minutes-${today()}.json`, 'application/json', JSON.stringify(outgoing(withLog), null, 1)),
+  csv: () => download(`habit-minutes-${today()}.csv`, 'text/csv', '\ufeff' + csv())
+};
+addEventListener('click', e => {
+  if (e.target === dlg()) return dlg().close();
+  const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b);
+});
+addEventListener('change', e => {
+  const t = e.target, c = t.dataset.c;
+  if (c === 'typed') {
+    const n = t.value.trim() === '' && !t.validity.badInput ? 0 : int(t.value, 0, 1440), { h, d } = t.dataset;
+    if (n === null) { say('Minutes must be a number from 0 to 1440.'); t.value = ''; return; }
+    if (n === 0 && t.defaultValue === '' && t.value === '') return;
+    if (d > today()) return;
+    const prev = data.log[h][d] || 0; if (n === prev) return drawSoon();
+    if (n) data.log[h][d] = n; else delete data.log[h][d];
+    hush(); save(); drawSoon();
+  } else if (c === 'pick') { if (t.value) goto(t.dataset.w, t.value); }
+  else if (c === 'kind') { document.querySelectorAll('[data-time]').forEach(e => { e.hidden = t.value === 'yes'; }); $('#kindhint').textContent = HINT[t.value]; }
+  else if (c === 'counts') $('#countbox').hidden = !t.checked;
+  else if (c === 'withlog') { withLog = t.checked; note(''); prep(); }
+});
+/* Swatches, the picker and the hex box all show the same color. */
+addEventListener('input', e => {
+  const t = e.target; if (!('color' in t.dataset)) return;
+  const f = t.form, c = hexOf(t.value); if (!c) return;
+  if (t.name !== 'hex') f.hex.value = c;
+  f.wheel.value = c;
+  f.querySelectorAll('[name=swatch]').forEach(r => { r.checked = r.value === c; });
+  $('#ramp').style.cssText = ramp({ color: c });
+});
+addEventListener('submit', e => { if (e.target.dataset.s === 'habit') { e.preventDefault(); submitHabit(e.target); } });
+addEventListener('keydown', e => {
+  const g = e.target.dataset && e.target.dataset.grid; if (!g) return;
+  const n = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 }[e.key];
+  if (!n) { if (e.key === 'Escape' && open) { open = null; draw(); } return; }
+  e.preventDefault();
+  const t = today(), min = add(t, -wd(t) - 364), cur = open && open.h === g ? open.d : null, d = cur ? add(cur, n) : t;
+  open = { h: g, d: d > t ? t : d < min ? min : d }; draw();
+  const s = $('.sq.sel'); if (s) s.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+addEventListener('hashchange', fromHash);
+addEventListener('storage', e => { if (e.key === KEY) { hush(); if (e.newValue === null) data = blank(); else load(); draw(); } });
+addEventListener('visibilitychange', () => { const t = today(); if (!document.hidden && t !== known) { if (day === known) day = t; known = t; draw(); } });
+
+document.body.insertAdjacentHTML('beforeend', `<dialog id="dlg" aria-labelledby="dlgt" class="${T.dialog} m-auto max-h-[92vh] w-[calc(100%-24px)] max-w-lg overflow-y-auto p-0 shadow-2xl"></dialog><div id="toast" role="status" class="pointer-events-none fixed inset-x-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center"></div>`);
+load();
+draw();
+fromHash();
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (matchMedia('(display-mode: standalone)').matches && navigator.storage && navigator.storage.persist) navigator.storage.persist();
+})();
+</script>
+</body>
+</html>
