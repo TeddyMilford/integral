@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Blocks every request to another host, whatever ends up on the page. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Habit Minutes</title>
-<meta name="description" content="Track habits by the minute or as a yes or no, one square a day. Your data stays in your browser.">
+<title>Integral</title>
+<meta name="description" content="A habit tracker. Data stays in your browser.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Habit Minutes">
+<meta name="apple-mobile-web-app-title" content="Integral">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -20,7 +20,7 @@
 <body>
 <header class="mx-auto flex max-w-[760px] justify-end gap-1 px-4 pt-1"><button type="button" data-a="settings" class="min-h-[44px] px-3 text-link hover:underline">Settings</button><button type="button" data-a="new" data-when="filled" class="min-h-[44px] px-3 text-link hover:underline">Add habit</button></header>
 <main class="mx-auto max-w-[760px] px-4 pb-6">
-  <section class="mb-5 text-center sm:mb-10 sm:mt-6"><h1 class="text-2xl sm:text-4xl">Habit Minutes</h1><p class="mt-1 sm:text-lg">Your time and your streaks, one square a day</p>
+  <section class="mb-5 text-center sm:mb-10 sm:mt-6"><h1 class="text-2xl sm:text-4xl">Integral</h1><p class="mt-1 sm:text-lg">A habit tracker</p>
   </section>
   <section id="logger" class="mb-10"></section>
   <section id="means" class="mb-10"></section>
@@ -30,7 +30,7 @@
   <section id="archive" class="mt-10"></section>
   <p class="mt-6 text-center" aria-hidden="true">1</p>
 </main>
-<noscript><p class="p-4 text-center">Habit Minutes needs JavaScript to run.</p></noscript>
+<noscript><p class="p-4 text-center">Integral needs JavaScript to run.</p></noscript>
 <script>
 (() => {
 'use strict';
@@ -44,12 +44,11 @@ const T = { card: '', title: 'text-ink', muted: 'text-soft', ghost: 'text-link h
 T.log = { title: T.title, muted: T.muted, chip: T.chip, chipOn: T.chipOn, input: T.input, primary: T.primary, rows: 'booktabs' };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const PALETTE = { '#dc2626':'Red', '#ea580c':'Orange', '#d97706':'Amber', '#16a34a':'Green', '#0891b2':'Cyan', '#2563eb':'Blue', '#7c3aed':'Violet',
-  '#991b1b':'Dark red', '#c2410c':'Rust', '#854d0e':'Bronze', '#15803d':'Forest', '#155e75':'Deep teal', '#1e3a8a':'Navy', '#5b21b6':'Deep violet',
-  '#f43f5e':'Coral', '#fb923c':'Tangerine', '#eab308':'Gold', '#65a30d':'Lime', '#14b8a6':'Turquoise', '#38bdf8':'Sky', '#c026d3':'Magenta',
-  '#f87171':'Salmon', '#fdba74':'Peach', '#facc15':'Yellow', '#4ade80':'Mint', '#5eead4':'Aqua', '#93c5fd':'Pale blue', '#c4b5fd':'Lavender',
-  '#db2777':'Pink', '#9d174d':'Berry', '#be123c':'Crimson', '#4d7c0f':'Olive', '#0f766e':'Teal', '#4338ca':'Indigo', '#a21caf':'Plum',
-  '#7c2d12':'Brown', '#a16207':'Ochre', '#78716c':'Stone', '#57534e':'Taupe', '#475569':'Slate', '#334155':'Charcoal', '#000000':'Black' };
+/* One column per color; rows are light, regular, dark. */
+const HUES = ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'Pink'];
+const REGULAR = ['#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#2563eb', '#9333ea', '#db2777'];
+const PALETTE = Object.fromEntries([['Light ', ['#f87171', '#fb923c', '#facc15', '#4ade80', '#60a5fa', '#c084fc', '#f472b6']], ['', REGULAR],
+  ['Dark ', ['#991b1b', '#9a3412', '#854d0e', '#166534', '#1e40af', '#6b21a8', '#9d174d']]].flatMap(([shade, row]) => row.map((c, i) => [c, shade ? shade + HUES[i].toLowerCase() : HUES[i]])));
 const hexOf = x => { let m = typeof x === 'string' && x.trim().toLowerCase().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/); if (!m) return null; m = m[1]; return '#' + (m.length === 3 ? [...m].map(c => c + c).join('') : m); };
 const lum = rgb => rgb.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
 /* Any hex is allowed, so nudge the ones that would vanish: pale ones on white, dark ones on black. */
@@ -159,7 +158,7 @@ async function readPaste(t) {
     const m = t.match(/#d=([\w-]+)/), got = clean(m ? await unpack(m[1]) : JSON.parse(t));
     if (got && got.habits.length) return { got };
   } catch (e) { /* falls through to the message */ }
-  return { error: "Couldn't read that. It isn't Habit Minutes data, or part of it is missing. Your habits are unchanged." };
+  return { error: "Couldn't read that. It isn't Integral data, or part of it is missing. Your habits are unchanged." };
 }
 
 /* ---------- state ---------- */
@@ -344,9 +343,9 @@ const archive = put => `<h2 class="mb-3 text-2xl font-bold tracking-tight">Archi
   <span class="flex shrink-0">${btn(T.ghost + ' px-3 text-sm font-semibold', 'restore', 'Restore', `data-h="${h.id}"`)}${btn(T.ghost + ' px-3 text-sm font-semibold', 'edit', 'Edit', `data-h="${h.id}" aria-label="Edit ${esc(h.name)}"`)}</span></div>`).join('')}</div>`;
 
 const setup = () => `<h2 class="text-2xl font-bold tracking-tight">Set up your first habit</h2>
-  <p class="mb-5 mt-1 ${T.muted}">You can change any of this later and add as many habits as you like.</p>
+  <p class="mb-5 mt-1 ${T.muted}">You can change this later.</p>
   ${habitForm('')}
-  <div class="mt-8 border-t border-ink pt-3 text-sm"><p>Everything stays in this browser. There is no account.</p>${btn(T.ghost + ' font-semibold', 'settings', 'Bring in a backup instead')}</div>`;
+  <div class="mt-8 border-t border-ink pt-3 text-sm"><p>Saved in this browser only. No account.</p>${btn(T.ghost + ' font-semibold', 'settings', 'Bring in a backup instead')}</div>`;
 
 /* ---------- drawing: keep focus and grid scroll across redraws ---------- */
 /* Grids sit at the current week until someone scrolls one, including after a resize or late styles. */
@@ -394,27 +393,27 @@ function show(title, body) {
 }
 const note = (m, bad) => { const e = (dlg().open ? dlg() : document).querySelector('#note'); if (e) { e.textContent = m; e.className = 'min-h-[24px] text-sm font-medium ' + (bad ? T.bad : T.good); } };
 
-const HINT = { time: 'You log how long you spent.', yes: 'For things you either did or didn’t do. Each day in a row makes the color stronger.' };
+const HINT = { time: 'You log how long you spent.', yes: 'You mark the day done. Color gets stronger with the streak.' };
 const editor = id => show(id ? 'Edit habit' : 'Add a habit', habitForm(id));
 function habitForm(id) {
-  const h = data.habits.find(x => x.id === id) || { name: '', type: 'time', full: 30, days: [0,1,2,3,4,5,6], color: ['#2563eb', '#15803d', '#c2410c', ...Object.keys(PALETTE)].find(c => !data.habits.some(x => x.color === c)) || '#2563eb', count: null }, yes = h.type === 'yes';
+  const h = data.habits.find(x => x.id === id) || { name: '', type: 'time', full: 30, days: [0,1,2,3,4,5,6], color: [...[4, 3, 1, 5, 0, 6, 2].map(i => REGULAR[i]), ...Object.keys(PALETTE)].find(c => !data.habits.some(x => x.color === c)) || '#2563eb', count: null }, yes = h.type === 'yes';
   const seg = (name, v, l, on, extra = '') => `<label class="relative"><input type="radio" name="${name}" value="${v}" ${extra} ${on ? 'checked' : ''} class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"><span class="flex min-h-[44px] items-center justify-center text-sm font-semibold ${T.pick}">${l}</span></label>`;
   return `<form data-s="habit" data-h="${id || ''}" novalidate class="grid gap-5">
     ${field('Name', `<input name="name" maxlength="60" autocomplete="off" value="${esc(h.name)}" class="${box}">`)}
     ${id ? `<input type="hidden" name="type" value="${h.type}">` : `<fieldset><legend class="mb-1 text-sm font-semibold ${T.title}">How to track it</legend><div class="grid grid-cols-2 gap-2">${seg('type', 'time', 'Minutes', !yes, 'data-c="kind"')}${seg('type', 'yes', 'Yes or no', yes, 'data-c="kind"')}</div>
     <p id="kindhint" class="mt-1 text-xs ${T.muted}">${HINT.time}</p></fieldset>`}
-    <div data-time ${yes ? 'hidden' : ''}>${field('Minutes for a full day', `<input name="full" type="number" inputmode="numeric" min="1" max="1440" value="${h.full}" class="${box}">`, 'This many minutes gives a square its full color.')}</div>
+    <div data-time ${yes ? 'hidden' : ''}>${field('Minutes for a full day', `<input name="full" type="number" inputmode="numeric" min="1" max="1440" value="${h.full}" class="${box}">`, 'Full color at this many minutes.')}</div>
     <fieldset><legend class="mb-1 text-sm font-semibold ${T.title}">How often</legend><div class="mb-3 grid grid-cols-2 gap-2">${seg('often', 'days', 'On set days', !h.week, 'data-c="often"')}${seg('often', 'week', 'Times a week', h.week, 'data-c="often"')}</div>
-      <div data-often="week" ${h.week ? '' : 'hidden'}><div class="grid grid-cols-7">${[1,2,3,4,5,6,7].map(n => seg('week', n, n, n === (h.week || 3), `aria-label="${plural(n, 'day')} a week"`)).join('')}</div><p class="mt-1 text-xs ${T.muted}">Any days you like. The streak counts weeks.</p></div>
+      <div data-often="week" ${h.week ? '' : 'hidden'}><div class="grid grid-cols-7">${[1,2,3,4,5,6,7].map(n => seg('week', n, n, n === (h.week || 3), `aria-label="${plural(n, 'day')} a week"`)).join('')}</div><p class="mt-1 text-xs ${T.muted}">Any days. The streak counts weeks.</p></div>
       <div data-often="days" ${h.week ? 'hidden' : ''} class="grid grid-cols-7 gap-0 sm:gap-1">${DAYS.map((d, i) => `<label class="relative"><input type="checkbox" name="days" value="${i}" ${h.days.includes(i) ? 'checked' : ''} aria-label="${d}" class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"><span class="flex min-h-[44px] items-center justify-center text-sm font-semibold peer-checked:border-x-paper ${T.pick}">${d.slice(0, 2)}</span></label>`).join('')}</div></fieldset>
     <fieldset><legend class="mb-1 text-sm font-semibold ${T.title}">Color</legend><div class="grid grid-cols-7">${Object.keys(PALETTE).map(c => `<label class="relative" title="${PALETTE[c]}"><input type="radio" name="swatch" value="${c}" data-color ${h.color === c ? 'checked' : ''} aria-label="${PALETTE[c]}" class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"><span class="flex min-h-[44px] items-center justify-center ${T.swatch}"><span class="hm h-7 w-7" style="${ramp({ color: c })};background:var(--ink)"></span></span></label>`).join('')}</div>
       <div class="mt-3 flex items-end gap-3"><label class="block"><span class="mb-1 block text-sm font-semibold">Any color</span><input type="color" name="wheel" data-color value="${h.color}" class="h-[44px] w-[64px] cursor-pointer border border-ink bg-paper p-1"></label>
       <label class="block min-w-0 flex-1"><span class="mb-1 block text-sm font-semibold">Hex code</span><input name="hex" data-color maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false" value="${h.color}" class="${box}"></label>
       <span id="ramp" class="hm flex h-[44px] items-center gap-1" aria-hidden="true" style="${ramp(h)}">${[1,2,3,4].map(l => `<span class="sq l${l} h-5 w-5"></span>`).join('')}</span></div>
-      <p class="mt-1 text-xs ${T.muted}">Very pale or very dark colors are adjusted slightly so the squares stay visible.</p></fieldset>
+      <p class="mt-1 text-xs ${T.muted}">Very pale or dark colors are adjusted to stay visible.</p></fieldset>
     <div data-time ${yes ? 'hidden' : ''}><label class="flex min-h-[44px] cursor-pointer items-center gap-3 ${T.title}"><input type="checkbox" name="counts" data-c="counts" ${h.count ? 'checked' : ''} class="h-5 w-5"><span class="text-sm font-semibold">Also count finished things</span></label>
     <div id="countbox" class="mt-2 grid grid-cols-2 gap-3" ${h.count ? '' : 'hidden'}>${field('What you finish', `<input name="unit" maxlength="30" value="${esc(h.count ? h.count.unit : '')}" placeholder="pieces" class="${box}">`)}${field('Goal for a year', `<input name="goal" type="number" inputmode="numeric" min="1" max="9999" value="${h.count ? h.count.goal : 12}" class="${box}">`)}</div></div>
-    ${id ? `<p class="text-xs ${T.muted}">A new goal or new days count from today. Earlier days keep the old ones.</p>` : ''}
+    ${id ? `<p class="text-xs ${T.muted}">Goal and day changes apply from today.</p>` : ''}
     <p id="note" role="alert" class="min-h-[24px]"></p>
     <div class="flex flex-wrap gap-3"><button class="min-h-[44px] flex-1 px-5 font-semibold ${T.primary}">${data.habits.length ? 'Save' : 'Start tracking'}</button>${id ? btn(T.chip + ' px-5 font-semibold', h.archived ? 'restore' : 'arch', h.archived ? 'Restore' : 'Archive', `data-h="${id}"`) + btn(T.danger + ' px-5 font-semibold', 'del', 'Delete', `data-h="${id}"`) : ''}</div></form>`;
 }
@@ -451,7 +450,9 @@ function settings() {
     <textarea id="paste" rows="4" spellcheck="false" class="w-full p-3 text-base ${T.input}"></textarea>
     <div class="mt-2 grid grid-cols-2 gap-2">${b('pmerge', 'Merge into mine')}${b('preplace', 'Replace mine')}</div>
     <p id="note" role="status" class="mt-3 min-h-[24px]"></p>
-    <p class="mt-2 text-sm ${T.muted}">Your data lives only in this browser and doesn't sync. Clearing site data erases it, so download a copy now and then. ${lastBackup()}</p>`);
+    <p class="mt-2 text-sm ${T.muted}">Data is only in this browser and doesn't sync. Clearing site data erases it. ${lastBackup()}</p>
+    <h3 class="mt-6 font-bold ${T.title}">The name</h3>
+    <p class="mt-1 text-sm ${T.muted}">An integral is a sum over time.</p>`);
   prep();
 }
 /* The link is made ahead of the tap: Safari only allows copy and share directly inside one. */
@@ -532,15 +533,20 @@ const A = {
   shut: () => { open = null; draw(); },
   move: e => change(() => { const on = active(), k = on.findIndex(h => h.id === e.dataset.h), other = on[k + +e.dataset.n], i = data.habits.indexOf(on[k]), j = data.habits.indexOf(other); if (other) [data.habits[i], data.habits[j]] = [data.habits[j], data.habits[i]]; }),
   new: () => editor(), edit: e => editor(e.dataset.h), settings, close: () => dlg().close(),
-  del: e => { const id = e.dataset.h, h = data.habits.find(x => x.id === id); dlg().close(); change(() => { data.habits = data.habits.filter(x => x.id !== id); delete data.log[id]; delete data.done[id]; }, 'Deleted ' + h.name + ' and its log.'); },
+  del: e => {
+    const h = data.habits.find(x => x.id === e.dataset.h), k = `data-h="${h.id}"`, n = Object.keys(data.log[h.id]).length;
+    show('Delete this habit?', `<p class="break-words font-bold">${esc(h.name)}</p><p role="alert" class="mb-5 mt-1 font-bold ${T.bad}">Deleting this habit destroys its data${n ? ` (${plural(n, 'logged day')})` : ''}!</p>
+      <div class="grid gap-2">${btn(T.danger + ' px-5 font-semibold', 'delyes', 'Delete habit and data', k)}${h.archived ? '' : btn(T.chip + ' px-5 font-semibold', 'arch', 'Archive instead', k)}${btn(T.ghost + ' px-5 font-semibold', 'close', 'Cancel')}</div>`);
+  },
+  delyes: e => { const id = e.dataset.h, h = data.habits.find(x => x.id === id); dlg().close(); change(() => { data.habits = data.habits.filter(x => x.id !== id); delete data.log[id]; delete data.done[id]; }, 'Deleted ' + h.name + ' and its log.'); },
   undo: () => { if (!before) return; data = clean(JSON.parse(before)); hush(); save(); draw(); },
   hush, pmerge: () => paste('merge'), preplace: () => paste('replace'),
   offeradd: () => bringIn(offered, 'merge'), offerswap: () => bringIn(offered, 'replace'),
   copy: () => copy(JSON.stringify(outgoing(withLog)), 'Data copied. Paste it somewhere safe.').then(backedUp),
   copylink: () => link ? copy(link, 'Link copied.' + long()) : note("This browser can't make links. Use Copy data.", true),
-  share: () => { if (!link) return note("This browser can't make links. Use Copy data.", true); if (!navigator.share) return copy(link, "This browser has no share menu, so the link was copied." + long()); navigator.share({ title: 'Habit Minutes', url: link }).then(() => note('Shared.'), e => { if (e.name !== 'AbortError') note("Sharing didn't work. Try Copy link.", true); }); },
-  json: () => download(`habit-minutes-${today()}.json`, 'application/json', JSON.stringify(outgoing(withLog), null, 1)) || backedUp(),
-  csv: () => download(`habit-minutes-${today()}.csv`, 'text/csv', '\ufeff' + csv())
+  share: () => { if (!link) return note("This browser can't make links. Use Copy data.", true); if (!navigator.share) return copy(link, "This browser has no share menu, so the link was copied." + long()); navigator.share({ title: 'Integral', url: link }).then(() => note('Shared.'), e => { if (e.name !== 'AbortError') note("Sharing didn't work. Try Copy link.", true); }); },
+  json: () => download(`integral-${today()}.json`, 'application/json', JSON.stringify(outgoing(withLog), null, 1)) || backedUp(),
+  csv: () => download(`integral-${today()}.csv`, 'text/csv', '\ufeff' + csv())
 };
 addEventListener('click', e => {
   if (e.target === dlg()) return dlg().close();
@@ -568,7 +574,7 @@ addEventListener('change', e => {
   else if (c === 'often') t.form.querySelectorAll('[data-often]').forEach(e => { e.hidden = e.dataset.often !== t.value; });
   else if (c === 'file' && t.files[0]) {
     const f = t.files[0]; t.value = '';
-    if (f.size > 2e7) return note('That file is too big to be a Habit Minutes backup.', true);
+    if (f.size > 2e7) return note('That file is too big to be an Integral backup.', true);
     f.text().then(readPaste).then(({ got, error }) => { if (error) note(error, true); else offer(got, 'This backup has habits in it'); }, () => note("Couldn't open that file.", true));
   }
   else if (c === 'counts') t.form.querySelector('#countbox').hidden = !t.checked;
