@@ -15,6 +15,10 @@ input[type=checkbox]{accent-color:var(--fg)}
 main{counter-reset:sec fig}
 main h2{counter-increment:sec}
 main h2::before{content:counter(sec);margin-right:1em}
+body[data-view=first] main h2::before{content:none}
+body[data-view=first] main{padding-top:20px}
+body[data-view=first] #logger{margin-bottom:0}
+#means:empty,#views:empty,#grids:empty,#archive:empty{display:none}
 #grids{counter-reset:sub}
 #grids h3{counter-increment:sub}
 #grids h3::before{content:counter(sec) "." counter(sub);margin-right:.4em}
