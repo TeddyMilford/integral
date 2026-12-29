@@ -6,16 +6,31 @@ A habit tracker in one HTML file. One square per day.
 
 <img src="screenshots/phone-light.png" width="300" alt="The app on a phone in light mode, with example habits"> <img src="screenshots/phone-dark.png" width="300" alt="The app on a phone in dark mode, with example habits">
 
-The habits shown are examples.
+The habits shown are examples. The screenshots show the Soft look.
 
-- **Minutes**: tap to add minutes, or type the day's total. More minutes, stronger color.
-- **Yes or no**: mark the day done. Color gets stronger with the streak, full at 7 days.
-- **Schedule**: set days, or a number of days a week. Weekly goals count streaks in weeks.
-- **Averages**: per week, over 4 weeks, 12 months and all time. Skipped days count as zero.
+- **Yes or no**: tap the circle. Color gets stronger with the streak, full at 7 days.
+- **Minutes**: the circle shows the goal, then what you logged. Tap it and pick the goal, 15 under or 15 over. **Other** opens a number pad. More minutes, stronger color.
+- **Any day**: tap its square to change it.
+- **Stars**: mark the days you finish something.
+- **Averages**: one curve per habit, the 4-week average against the goal. The total is beside it.
+- **Schedule**: set days, or a number of days a week.
 - **Past years**: shown once the log goes back more than a year.
 - **Archive**: hides a habit and keeps its log.
 
 Changes to a goal or schedule apply from that day on.
+
+## Looks
+
+There are four. Pick one in Settings, under **Look**. The choice is saved in your browser and is not part of a backup.
+
+- **Paper**: the default. Set like a math paper, with rules in place of cards and numbered habits. Totals are written Σ for days and ∫ for minutes.
+- **Graph pad**: days are squares filled in on graph paper, under a title block. In dark mode it is a blueprint.
+- **Poster**: heavy sans type, with each habit's total as the largest thing on the page. Days are dots.
+- **Soft**: rounded white cards. Totals are shown under Averages only.
+
+All four follow the device's light or dark setting. [mockups/styles.html](mockups/styles.html) is the mockup they were chosen from.
+
+To change a look, edit its block at the end of `src/input.css` and rebuild the CSS.
 
 ## Name
 
@@ -27,10 +42,10 @@ It was first called Habit Minutes. The storage key is still `habit-minutes` so o
 
 Data is stored in your browser. There is no account, no server and no sync. Clearing site data erases it.
 
-- **Back up**: Settings, then **Download JSON** or **Copy data**.
-- **Restore**: Settings, then choose the file or paste the data.
+- **Back up**: Settings, then **Back up**.
+- **Restore**: Settings, then **Restore** and choose the file. To paste data or a link, open **More**.
 
-On a phone, add the page to your home screen. It works offline. On an iPhone the home screen app stores its data separately from Safari, so add it before you start logging. Share links open in Safari; to use one in the app, paste it into Settings.
+On a phone, add the page to your home screen. It works offline. On an iPhone the home screen app stores its data separately from Safari, so add it before you start logging. Share links open in Safari; to use one in the app, paste it into Settings, under **More**.
 
 ## Fork it
 

@@ -2,53 +2,150 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{color-scheme:light dark;--paper:#fff;--fg:#000;--soft:#404040;--wash:#f0f0f0;--link:#0000c8;--rule:#999;--good:#166534;--bad:#991b1b;--cell:#e8e8e8}
-@media(prefers-color-scheme:dark){:root{--paper:#121212;--fg:#ececec;--soft:#b4b4b4;--wash:#262626;--link:#a9bbff;--rule:#666;--good:#86efac;--bad:#fca5a5;--cell:#2b2b2b}}
+:root{color-scheme:light dark;--font:"TeX Gyre Pagella",Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;--accent:#89cff0;--on-accent:#10202c;--g:3px;--paper:#f4f8fb;--card:#fff;--fg:#1f2a35;--soft:#5b6976;--wash:#edf2f6;--link:#2f7fb0;--good:#166534;--bad:#a3282f;--cell:#e9eef3}
+@media(prefers-color-scheme:dark){:root{--paper:#0f1317;--card:#1a2026;--fg:#e8edf1;--soft:#a3afba;--wash:#28313a;--link:#89cff0;--good:#86efac;--bad:#fca5a5;--cell:#2a333c}}
 
-/* TeX look */
+html{font-family:var(--font)}
 body{background:var(--paper);color:var(--fg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #topbar{position:fixed;top:0;left:0;right:0;z-index:10;height:calc(12px + env(safe-area-inset-top));background-color:var(--paper);pointer-events:none}
 button{touch-action:manipulation}
-button,input,textarea,dialog{border-radius:0}
-input[type=checkbox]{accent-color:var(--fg)}
-.booktabs{border-block:2px solid var(--fg)}
-.booktabs>*+*{border-top:1px solid var(--rule)}
-main{counter-reset:sec fig}
-main h2{counter-increment:sec}
-main h2::before{content:counter(sec);margin-right:1em}
-body[data-view=first] main h2::before{content:none}
-body[data-view=first] main{padding-top:20px}
-body[data-view=first] #logger{margin-bottom:0}
-#means:empty,#views:empty,#grids:empty,#archive:empty{display:none}
-#grids{counter-reset:sub}
-#grids h3{counter-increment:sub}
-#grids h3::before{content:counter(sec) "." counter(sub);margin-right:.4em}
-#grids>*{counter-increment:fig}
-.legend{justify-content:center;font-size:12.5px}
-@media(min-width:640px){.legend{font-size:14px}}
-.legend::before{content:"Figure " counter(fig) ":"}
-.abstract{text-align:justify;hyphens:auto}
+input[type=checkbox]{accent-color:var(--link)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+#logger:empty,#views:empty,#grids:empty,#means:empty{display:none}
 
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
-dialog::backdrop{background:rgba(0,0,0,.5)}
+h2:focus{outline:none}
 input[type=number]{appearance:textfield;-moz-appearance:textfield}
 input[type=number]::-webkit-inner-spin-button{display:none}
 
-/* Year grids. Each habit sets --c (light) and --cd (dark). */
-.hm{--ink:var(--c)}
-@media(prefers-color-scheme:dark){.hm{--ink:var(--cd)}}
-.hm-grid,.hm-days{--s:17px;display:grid;grid-template-rows:14px repeat(7,var(--s));gap:3px;padding:4px}
-.hm-grid{grid-auto-columns:var(--s);width:max-content}
-.hm-days{padding:4px 6px 4px 0;font-size:11px;line-height:var(--s)}
-.hm-grid b{grid-row:1;font-size:11px;font-weight:500;line-height:14px;white-space:nowrap;width:0}
-.sq{display:block;background:var(--cell);position:relative}
+/* Dialogs slide up from the bottom on a phone and sit in the middle on a wide screen. */
+dialog{margin:auto auto 0;width:100%;max-width:32rem;max-height:92vh;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom);border-radius:28px 28px 0 0}
+dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:rgba(15,25,35,.35)}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes pop{40%{transform:scale(1.18)}}
+.pop{animation:pop .3s ease-out}
+@media(min-width:640px){dialog{margin:auto;border-radius:28px}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){dialog[open],.pop{animation:none}}
+
+/* Each habit sets --c (light) and --cd (dark), plus --on and --ond for marks drawn on top. */
+.hm{--ink:var(--c);--top:var(--on)}
+@media(prefers-color-scheme:dark){.hm{--ink:var(--cd);--top:var(--ond)}}
+.l0{background:var(--cell)}
+.l1{background:color-mix(in oklab,var(--ink) 28%,var(--cell))}
+.l2{background:color-mix(in oklab,var(--ink) 52%,var(--cell))}
+.l3{background:color-mix(in oklab,var(--ink) 76%,var(--cell))}
+.l4{background:var(--ink)}
+.tap{color:var(--soft)}
+.tap.l0{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--soft) 35%,transparent)}
+.tap.l1,.tap.l2{color:var(--fg)}
+.tap.l3,.tap.l4{color:var(--top)}
+.hm-grid{--s:17px;display:grid;grid-template-rows:16px repeat(7,var(--s));grid-auto-columns:var(--s);gap:var(--g);width:max-content;padding:3px 0}
+.hm-grid b{grid-row:1;font-size:11px;font-weight:400;line-height:14px;white-space:nowrap;width:0;color:var(--soft)}
+.sq{display:block;border-radius:30%;position:relative;scroll-snap-align:start}
+/* The grid stays inside the card. fit() sizes the squares so whole weeks fill it. */
+.hm-scroll{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.hm-scroll::-webkit-scrollbar{display:none}
 .hm-grid [data-a]{cursor:pointer}
-.sq.rest{background:transparent;box-shadow:inset 0 0 0 1px var(--cell)}
-.sq.l1{background:color-mix(in oklab,var(--ink) 28%,var(--cell))}
-.sq.l2{background:color-mix(in oklab,var(--ink) 52%,var(--cell))}
-.sq.l3{background:color-mix(in oklab,var(--ink) 76%,var(--cell))}
-.sq.l4{background:var(--ink)}
-.sq.dot::after{content:"";position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:9px;background:#fff;box-shadow:0 0 0 1.5px #000}
-.sq.sel{outline:2px solid var(--fg);outline-offset:1px}
-@media(min-width:768px){.hm-grid,.hm-days{--s:10px}.hm-days{font-size:10px}#grids .sq.dot::after{width:3px;height:3px}}
+.sq.rest{opacity:.45}
+.sq.star::after{content:"";position:absolute;inset:2%;background:var(--top);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.sq.star.l0::after,.sq.star.l1::after{background:var(--ink)}
+.sq.sel{outline:2px solid var(--fg);outline-offset:-2px}
+.area{display:block;width:100%;height:28px;overflow:visible;border-bottom:1px solid var(--cell)}
+.area .f{fill:var(--ink);opacity:.22}
+.area .s{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+
+/* ---------- looks ----------
+   <html data-style> picks one: paper (the default), pad, poster or soft. Soft is the plain rules above.
+   Each look sets the colors, then restyles the hooks: .top .date .card .head .name .no .chev .total .tap .avg .rows .cap */
+.total,.no,.date,.cap{display:none}
+
+[data-style=paper]{--paper:#fdfcf7;--card:#fdfcf7;--fg:#1a1a1a;--soft:#6d6a63;--wash:#eceae2;--link:#1a1a1a;--cell:#eceae2;--accent:#1a1a1a;--on-accent:#fdfcf7;--g:2px}
+@media(prefers-color-scheme:dark){[data-style=paper]{--paper:#17171a;--card:#17171a;--fg:#ebe8e0;--soft:#9c988e;--wash:#2b2b30;--link:#ebe8e0;--cell:#2b2b30;--accent:#ebe8e0;--on-accent:#17171a}}
+[data-style=paper] :is(.rounded-full,.rounded-2xl,.rounded-3xl),[data-style=paper] dialog{border-radius:2px}
+[data-style=paper] dialog{border:1px solid var(--fg)}
+[data-style=paper] .top{width:calc(100% - 56px);max-width:704px;padding:8px 0 10px;border-bottom:1px solid var(--fg)}
+[data-style=paper] .top h1{font-size:26px;line-height:1.15;font-variant:small-caps;letter-spacing:.06em}
+[data-style=paper] .date{display:block;font-style:italic;font-size:14px;color:var(--soft)}
+[data-style=paper] .card{padding-top:4px;padding-bottom:10px}
+[data-style=paper] .name{flex:1;font-size:17px;font-weight:700}
+[data-style=paper] .no{display:inline;margin-right:.5em}
+[data-style=paper] .chev{display:none}
+[data-style=paper] .total{display:block;white-space:nowrap;font-size:15px}
+[data-style=paper] .sym{font-size:19px;margin-right:2px}
+[data-style=paper] .sym::after{content:" = ";font-style:normal;font-size:15px}
+[data-style=paper] .tap{width:40px;height:40px;border:1px solid var(--fg);box-shadow:none}
+[data-style=paper] .tap.l0{background:none}
+[data-style=paper] .sq{border-radius:1.5px}
+[data-style=paper] .hm-grid b{font-style:italic}
+[data-style=paper] .avg{border-top:1px solid var(--fg);margin:8px 16px 0;padding:14px 0 0}
+[data-style=paper] .avg h2{display:none}
+[data-style=paper] .area{border-bottom:1px solid var(--fg);border-left:1px solid var(--fg)}
+[data-style=paper] .area .f{opacity:.15}
+[data-style=paper] .cap{display:block;text-align:center;font-size:13px;margin-top:10px}
+[data-style=paper] .cap b{font-variant:small-caps;font-weight:400;letter-spacing:.04em}
+
+[data-style=pad]{--font:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--paper:#eff1dc;--card:#eff1dc;--fg:#22382d;--soft:#5d7a68;--wash:#dfe3c6;--link:#3d7a57;--cell:#eff1dc;--line:rgba(40,120,75,.3);--edge:#3d7a57;--accent:#3d7a57;--on-accent:#eff1dc;--g:0px}
+@media(prefers-color-scheme:dark){[data-style=pad]{--paper:#103a6e;--card:#103a6e;--fg:#eaf2ff;--soft:#a9c3e6;--wash:#1d4c86;--link:#eaf2ff;--cell:#103a6e;--line:rgba(255,255,255,.22);--edge:rgba(255,255,255,.7);--accent:#eaf2ff;--on-accent:#103a6e}
+  [data-style=pad] .hm{--ink:color-mix(in oklab,var(--cd),#fff 35%);--top:#103a6e}}
+[data-style=pad] :is(.rounded-full,.rounded-2xl,.rounded-3xl),[data-style=pad] dialog{border-radius:0}
+[data-style=pad] dialog{border:1.5px solid var(--edge)}
+[data-style=pad] .top h1{font-size:15px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+[data-style=pad] .date{display:block;font-size:11px;letter-spacing:.08em;color:var(--soft)}
+[data-style=pad] .card{border:1.5px solid var(--edge);padding:0}
+[data-style=pad] .head{gap:0;margin:0;align-items:stretch;border-bottom:1.5px solid var(--edge)}
+[data-style=pad] .head>*{position:relative;padding:14px 8px 4px;min-height:48px}
+[data-style=pad] .head>*::before{position:absolute;top:3px;left:8px;font-size:8px;font-weight:400;letter-spacing:.14em;color:var(--soft)}
+[data-style=pad] .name{flex:1;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+[data-style=pad] .name::before{content:"HABIT"}
+[data-style=pad] .name button{min-height:30px;width:100%;text-transform:inherit;letter-spacing:inherit}
+[data-style=pad] .chev{display:none}
+[data-style=pad] .total{display:flex;align-items:center;white-space:nowrap;font-size:14px;border-left:1.5px solid var(--edge);min-width:84px}
+[data-style=pad] .total::before{content:"TOTAL"}
+[data-style=pad] .sym{display:none}
+[data-style=pad] .tap{width:60px;height:auto;border-left:1.5px solid var(--edge);font-weight:700;box-shadow:none}
+[data-style=pad] .tap::before{content:"TODAY";color:inherit;opacity:.75}
+[data-style=pad] .tap.l0{background:none}
+[data-style=pad] .hm-scroll{padding-bottom:0}
+/* The paper's lines are drawn at the size of a square, so each day fills one box. The first layer keeps them out of the month row. */
+[data-style=pad] .hm-grid{padding:3px 0 0;box-shadow:inset -1px -1px 0 var(--line);background:linear-gradient(var(--card),var(--card)) 0 0/100% 19px no-repeat,linear-gradient(to right,var(--line) 1px,transparent 1px) 0 19px/var(--s) var(--s),linear-gradient(to bottom,var(--line) 1px,transparent 1px) 0 19px/var(--s) var(--s)}
+[data-style=pad] .hm-grid b{font-size:9px;letter-spacing:.1em;text-transform:uppercase;text-indent:4px}
+[data-style=pad] .sq{border-radius:0;margin:1px 0 0 1px}
+[data-style=pad] .sq.l0{background:none}
+[data-style=pad] .avg{border:1.5px solid var(--edge);padding:0}
+[data-style=pad] .avg h2{font-size:9px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;margin:0;color:var(--soft);border-bottom:1.5px solid var(--edge)}
+[data-style=pad] .rows{padding:10px 8px}
+[data-style=pad] .rows span{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+[data-style=pad] .area{height:30px;border-bottom:1px solid var(--edge);background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(to bottom,var(--line) 1px,transparent 1px) 0 0/10px 10px}
+[data-style=pad] .area .f{opacity:.3}
+[data-style=pad] .area .s{stroke-width:2}
+
+[data-style=poster]{--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--paper:#fff;--card:#fff;--fg:#000;--soft:#555;--wash:#ececec;--link:#000;--cell:#e7e7e7;--accent:#000;--on-accent:#fff}
+@media(prefers-color-scheme:dark){[data-style=poster]{--paper:#000;--card:#000;--fg:#fff;--soft:#aaa;--wash:#222;--link:#fff;--cell:#2a2a2a;--accent:#fff;--on-accent:#000}}
+[data-style=poster] :is(.rounded-2xl,.rounded-3xl),[data-style=poster] dialog{border-radius:0}
+[data-style=poster] dialog{border:3px solid var(--fg)}
+[data-style=poster] .top{width:calc(100% - 36px);max-width:724px;padding:8px 0 6px;border-bottom:5px solid var(--fg)}
+[data-style=poster] .top h1{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+[data-style=poster] main{gap:0;padding:0 18px 32px}
+[data-style=poster] #grids{gap:0}
+[data-style=poster] .card{border-bottom:2px solid var(--fg);padding:12px 0 16px}
+[data-style=poster] .head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name tap" "total tap";gap:0 10px;margin-bottom:12px}
+[data-style=poster] .name{grid-area:name;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+[data-style=poster] .name button{min-height:32px;text-transform:inherit;letter-spacing:inherit}
+[data-style=poster] .chev{display:none}
+[data-style=poster] .total{grid-area:total;display:block;font-weight:700;font-size:64px;line-height:.95;letter-spacing:-.045em;white-space:nowrap}
+[data-style=poster] .sym{display:none}
+[data-style=poster] .unit{font-size:15px;letter-spacing:0;margin-left:5px}
+[data-style=poster] .tap{grid-area:tap;align-self:center;width:58px;height:58px;border:2.5px solid var(--ink);font-weight:700;box-shadow:none}
+[data-style=poster] .tap span{font-size:17px}
+[data-style=poster] .tap.l0{background:none;border-color:var(--fg);color:var(--fg)}
+[data-style=poster] .sq{border-radius:50%}
+[data-style=poster] .hm-grid b{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+[data-style=poster] .avg{border-bottom:0;padding:14px 0 0}
+[data-style=poster] .avg h2{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+[data-style=poster] .rows span{font-weight:700}
+[data-style=poster] .area{height:34px;border-bottom:2px solid var(--fg)}
+[data-style=poster] .area .f{opacity:1}
+[data-style=poster] .area .s{display:none}
