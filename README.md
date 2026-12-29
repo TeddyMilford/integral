@@ -4,9 +4,13 @@ A habit tracker in one HTML file. One square per day.
 
 **Use it:** https://teddymilford.github.io/integral/
 
-<img src="screenshots/phone-light.png" width="300" alt="The app on a phone in light mode, with example habits"> <img src="screenshots/phone-dark.png" width="300" alt="The app on a phone in dark mode, with example habits">
+<img src="screenshots/phone-paper-light.png" width="190" alt="Paper look on a phone in light mode, with example habits"> <img src="screenshots/phone-pad-light.png" width="190" alt="Graph pad look on a phone in light mode, with example habits"> <img src="screenshots/phone-poster-light.png" width="190" alt="Poster look on a phone in light mode, with example habits"> <img src="screenshots/phone-soft-light.png" width="190" alt="Soft look on a phone in light mode, with example habits">
 
-The habits shown are examples. The screenshots show the Soft look.
+<img src="screenshots/phone-paper-dark.png" width="190" alt="Paper look on a phone in dark mode, with example habits"> <img src="screenshots/phone-pad-dark.png" width="190" alt="Graph pad look on a phone in dark mode, with example habits"> <img src="screenshots/phone-poster-dark.png" width="190" alt="Poster look on a phone in dark mode, with example habits"> <img src="screenshots/phone-soft-dark.png" width="190" alt="Soft look on a phone in dark mode, with example habits">
+
+Paper, Graph pad, Poster and Soft, in light and dark. The habits shown are examples.
+
+<img src="screenshots/desktop-paper-light.png" width="780" alt="Paper look on a wide screen, showing the last 12 months">
 
 - **Yes or no**: tap the circle. Color gets stronger with the streak, full at 7 days.
 - **Minutes**: the circle shows the goal, then what you logged. Tap it and pick the goal, 15 under or 15 over. **Other** opens a number pad. More minutes, stronger color.

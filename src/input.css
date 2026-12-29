@@ -69,7 +69,8 @@ dialog::backdrop{background:rgba(15,25,35,.35)}
 [data-style=paper] .top{width:calc(100% - 56px);max-width:704px;padding:8px 0 10px;border-bottom:1px solid var(--fg)}
 [data-style=paper] .top h1{font-size:26px;line-height:1.15;font-variant:small-caps;letter-spacing:.06em}
 [data-style=paper] .date{display:block;font-style:italic;font-size:14px;color:var(--soft)}
-[data-style=paper] .card{padding-top:4px;padding-bottom:10px}
+[data-style=paper] .card{padding-top:0;padding-bottom:6px}
+[data-style=paper] .name button{min-height:44px}
 [data-style=paper] .name{flex:1;font-size:17px;font-weight:700}
 [data-style=paper] .no{display:inline;margin-right:.5em}
 [data-style=paper] .chev{display:none}
@@ -105,6 +106,7 @@ dialog::backdrop{background:rgba(15,25,35,.35)}
 [data-style=pad] .total{display:flex;align-items:center;white-space:nowrap;font-size:14px;border-left:1.5px solid var(--edge);min-width:84px}
 [data-style=pad] .total::before{content:"TOTAL"}
 [data-style=pad] .sym{display:none}
+[data-style=pad] .unit{margin-left:.4em}
 [data-style=pad] .tap{width:60px;height:auto;border-left:1.5px solid var(--edge);font-weight:700;box-shadow:none}
 [data-style=pad] .tap::before{content:"TODAY";color:inherit;opacity:.75}
 [data-style=pad] .tap.l0{background:none}
