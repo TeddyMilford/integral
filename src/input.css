@@ -150,3 +150,28 @@ dialog::backdrop{background:rgba(15,25,35,.35)}
 [data-style=poster] .area{height:34px;border-bottom:2px solid var(--fg)}
 [data-style=poster] .area .f{opacity:1}
 [data-style=poster] .area .s{display:none}
+
+/* ---------- phones ----------
+   <body data-tight>: each habit is one row, name | grid | today, and squeeze() sizes the squares so the whole page fits the screen. */
+body[data-tight] .top{padding-top:2px;padding-bottom:4px}
+body[data-tight] .top>div:first-child{display:flex;align-items:baseline;gap:10px}
+body[data-tight] main{gap:8px;padding-top:8px;padding-bottom:8px}
+body[data-tight] #grids{gap:4px}
+body[data-tight] .avg{margin-top:0}
+[data-style=paper] body[data-tight] .avg{padding-top:8px}
+body[data-tight] .rows{row-gap:4px}
+body[data-tight] .area{height:18px}
+body[data-tight] .cap{margin-top:4px}
+body[data-tight] .row{display:grid;grid-template-columns:5rem minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:2px 12px}
+body[data-tight] .row .hm-scroll{padding-bottom:0}
+.rn{display:flex;flex-direction:column;justify-content:center;align-self:stretch;min-height:44px;text-align:left;font-size:15px;line-height:1.15;font-weight:600;overflow-wrap:anywhere}
+.rt{margin-top:3px;font-size:11px;font-weight:400;white-space:nowrap;color:var(--soft)}
+[data-style=soft] .rt{display:none}
+[data-style=pad] .rn{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+[data-style=pad] body[data-tight] .row{padding:4px 8px}
+[data-style=pad] body[data-tight] .row .tap{width:44px;height:44px;border:1.5px solid var(--edge)}
+[data-style=pad] body[data-tight] .row .tap::before{content:none}
+[data-style=poster] .rn{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+[data-style=poster] .rt{font-size:13px;font-weight:700;letter-spacing:0;color:var(--fg)}
+[data-style=poster] body[data-tight] .row{padding:6px 0}
+[data-style=poster] body[data-tight] .row .tap{width:48px;height:48px}

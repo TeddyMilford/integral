@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Integral on an iPhone 15 Pro</title>
+<style>
+  body{margin:0;padding:24px;font:15px/1.45 -apple-system,system-ui,sans-serif;background:#e9e9ec;color:#1a1a1a;display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .phone{width:393px;height:852px;flex:none;border-radius:44px;overflow:hidden;outline:10px solid #1a1a1a;background:#1a1a1a;display:flex;flex-direction:column}
+  .bar{flex:none;color:#aaa;font-size:11px;display:flex;align-items:center;justify-content:center}
+  iframe{display:block;width:393px;height:759px;border:0;background:#fff}
+  aside{max-width:430px}
+  h1{font-size:19px;margin:0 0 6px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 6px;color:#555}
+  p{margin:0 0 8px}
+  button{font:inherit;padding:9px 14px;margin:0 6px 6px 0;border:1px solid #1a1a1a;background:#fff;border-radius:6px;cursor:pointer}
+  button[aria-pressed=true]{background:#1a1a1a;color:#fff}
+  #fit{font-weight:600}
+  #fit.bad{color:#a3282f}
+  #fit.ok{color:#166534}
+  table{border-collapse:collapse;font-size:13px}
+  td{padding:2px 12px 2px 0;vertical-align:top}
+  td+td{font-variant-numeric:tabular-nums}
+  .new{background:#fde68a}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="bar" style="height:59px">status bar, 59 pt</div>
+  <iframe id="app" title="Integral"></iframe>
+  <div class="bar" style="height:34px">home bar, 34 pt</div>
+</div>
+<aside>
+  <h1>Integral on an iPhone 15 Pro</h1>
+  <p>The screen is 393 × 852 pt. As a home screen app, 759 pt of the height is free. The app in the frame is the real one with example habits, kept apart from your own data.</p>
+  <h2>Example data</h2>
+  <div id="sets"></div>
+  <h2>Fit</h2>
+  <p id="fit"></p>
+  <h2>What is stored, last 7 days</h2>
+  <p>Tap a circle in the frame. The date it was saved under shows here.</p>
+  <table id="log"></table>
+</aside>
+<script>
+const KEY = 'habit-minutes-demo', H = 759;
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const day = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return iso(d); };
+const HABITS = [['walk', 'Walk', 'yes', 1, '#2563eb'], ['read', 'Read', 'time', 30, '#16a34a'], ['stretch', 'Stretch', 'yes', 1, '#ea580c'], ['write', 'Write', 'time', 45, '#9333ea'], ['meditate', 'Meditate', 'yes', 1, '#dc2626']];
+/* Which days each habit was done, counting back from today (0). */
+const DID = {
+  walk: n => n % 2 === 0, read: n => n % 5 !== 3, stretch: n => n % 7 > 1, write: n => n % 4 !== 1, meditate: n => n % 9 !== 4 && n % 13 !== 6
+};
+const MIN = { read: n => [30, 15, 45, 30, 20][n % 5], write: n => [45, 30, 60, 45][n % 4] };
+function make(days, withToday) {
+  const o = { app: 'habit-minutes', v: 1, habits: [], log: {}, done: {} };
+  for (const [id, name, type, full, color] of HABITS) {
+    o.habits.push({ id, name, type, full, days: [0, 1, 2, 3, 4, 5, 6], color, count: null, since: day(-days) });
+    o.log[id] = {}; o.done[id] = {};
+    for (let n = withToday ? 0 : 1; n <= days; n++) if (n === 0 || DID[id](n)) o.log[id][day(-n)] = type === 'yes' ? 1 : n === 0 ? full : MIN[id](n);
+  }
+  return o;
+}
+const SETS = [['Three days in, all logged today', () => make(3, true)], ['Three days in, nothing logged today', () => make(3, false)], ['Four months in, all logged today', () => make(122, true)]];
+let html = '', picked = 0, base = '';
+async function start(i) {
+  picked = i;
+  localStorage.setItem(KEY, JSON.stringify(SETS[i][1]()));
+  base = localStorage.getItem(KEY);
+  if (!html) html = (await (await fetch('../index.html', { cache: 'no-store' })).text())
+    .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')
+    .replace("KEY = 'habit-minutes', MAX", "KEY = '" + KEY + "', MAX");
+  document.getElementById('app').srcdoc = html;
+  document.getElementById('sets').innerHTML = SETS.map((s, j) => `<button aria-pressed="${j === i}" onclick="start(${j})">${s[0]}</button>`).join('');
+}
+function report() {
+  const doc = document.getElementById('app').contentDocument, fit = document.getElementById('fit');
+  if (doc && doc.documentElement && doc.body && doc.body.dataset.view) {
+    const h = doc.documentElement.scrollHeight, sq = doc.querySelector('.sq'), s = sq ? Math.round(sq.getBoundingClientRect().width * 10) / 10 : 0, sc = doc.querySelector('[data-scroll]');
+    const gp = sc ? parseFloat(doc.defaultView.getComputedStyle(sc.firstElementChild).columnGap) || 0 : 0, weeks = sc && s ? Math.round((sc.clientWidth + gp) / (s + gp)) : 0;
+    fit.className = h <= H ? 'ok' : 'bad';
+    fit.textContent = (h <= H ? 'Fits: the page is ' + h + ' of ' + H + ' pt tall.' : 'Scrolls: the page is ' + h + ' pt tall, ' + (h - H) + ' over.') + (s ? ' Squares are ' + s + ' pt, ' + weeks + ' weeks across.' : '');
+  }
+  let now = null, was = null; try { now = JSON.parse(localStorage.getItem(KEY)); was = JSON.parse(base); } catch (e) {}
+  if (!now) return;
+  const from = day(-6);
+  document.getElementById('log').innerHTML = now.habits.map(h => `<tr><td>${h.name}</td><td>${Object.keys(now.log[h.id] || {}).filter(d => d >= from).sort().map(d => `<span class="${was && was.log[h.id] && was.log[h.id][d] === now.log[h.id][d] ? '' : 'new'}">${d}${h.type === 'yes' ? '' : ' (' + now.log[h.id][d] + ' min)'}</span>`).join(', ') || 'nothing'}</td></tr>`).join('');
+}
+start(0); setInterval(report, 400);
+</script>
+</body>
+</html>

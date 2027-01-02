@@ -14,6 +14,8 @@ Paper, Graph pad, Poster and Soft, in light and dark. The habits shown are examp
 
 - **Yes or no**: tap the circle. Color gets stronger with the streak, full at 7 days.
 - **Minutes**: tap the circle to log the goal. Tap it again to change the amount: pick the goal, 15 under or 15 over, or type a number and tap the check. Closing the sheet any other way changes nothing. More minutes, stronger color.
+- **Grid**: a habit's grid shows once it is logged today. **Show all grids**, under the list, shows the rest.
+- **On a phone**: each habit is one row: name, grid, today's circle. The squares shrink until the page fits on one screen.
 - **Any day**: tapping the grid opens today. Hold a square, or right-click it, to open that day.
 - **Edit a habit**: tap its name.
 - **Stars**: mark the days you finish something.
